@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pathibhara Management Nepal</title>
+<meta name="claude:search" content="Website for an accounting and tax services firm in Nepal, with Home, Digital Marketing, About us, Contact us and Sign in / Sign up, including a digital marketing showcase with services and packages. The landing page has a Nepal income tax calculator docked at the bottom corner of the screen that can be opened or hidden. Sign in / up is a staff login that opens a staff dashboard with a left-side menu for the dashboard overview, customer records, website enquiries, compliance checklist and VAT clients, where staff choose a firm and sales or purchase items details shown as a table and exported to Excel. Customers use a VAT bill portal to enter their firm name, PAN/VAT number, sales and purchase bills with VAT percentage, attach bill photos and submit. Royal blue and white design with a Himalayan hill-temple illustration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#071327);--ink:light-dark(#0c1a33,#e7eefa);--mute:light-dark(#4b5b77,#a8b7d1);
+--tint:light-dark(#edf3fd,#0c1e3d);--card:light-dark(#ffffff,#0d1f3f);--line:light-dark(#d5e1f3,#1e3864);
+--blue:light-dark(#0a4fb5,#4d8eff);--deep:#06285e;--red:#d7263d;--white:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:19px;line-height:1.25}
+p{margin:0 0 1em}a{color:var(--blue)}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute);max-width:62ch}
+button,.btn{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:10px 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn{background:var(--red);color:#fff}.btn:hover{background:#bb1b31}
+.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+:focus-visible{outline:3px solid #ffb3bd;outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.field{margin-bottom:14px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--deep);color:#fff;padding-inline:max(5vw,16px)}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;line-height:1.1;margin-right:auto}
+.logo small{display:block;font-weight:500;font-size:13px;opacity:.75}
+.links{display:flex;gap:4px;align-items:center}
+.links a{color:#fff;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}
+.links a:hover,.links a.on{background:rgba(255,255,255,.12)}
+.links .btn{padding:10px 16px;margin-left:6px}
+.staff-on .links a.on{background:none}.staff-on .links a#who{background:rgba(255,255,255,.12)}
+#menu{display:none;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);padding:8px 12px}
+@media(max-width:1020px){#menu{display:inline-flex}.links{display:none;position:absolute;left:0;right:0;top:68px;background:var(--deep);flex-direction:column;align-items:stretch;padding:8px max(5vw,16px) 16px}.links.open{display:flex}.links .btn{margin:6px 0 0}}
+
+/* hero */
+#home{position:relative;background:linear-gradient(180deg,#06285e 0%,#0a4fb5 62%,#4f8fe6 100%);color:#fff;min-height:min(88vh,860px);overflow:hidden;padding-bottom:0;display:flex;flex-direction:column}
+.hero-in{position:relative;z-index:2;max-width:1240px;margin:0 auto;width:100%;padding-right:400px}
+.hero-in .lead{color:#e6eefc;text-shadow:0 1px 12px rgba(6,40,94,.6)}
+.hero-in h1{text-shadow:0 2px 18px rgba(6,40,94,.45)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;font-weight:700;font-size:15px;position:relative;z-index:3}
+.trust span{background:#06285e;color:#fff;border:1.5px solid rgba(255,255,255,.35);padding:8px 14px 8px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(2,16,44,.35);display:inline-flex;align-items:center}
+.trust span.hl{background:#d7263d;border-color:#d7263d}
+.trust span::before{content:"";width:10px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg);margin:0 9px 3px 2px}
+.pyr{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:10px;margin:0 auto;width:100%;max-width:1240px;padding-bottom:clamp(20px,3vh,36px)}
+.pyr-r{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.pyr .btn{font-size:16px}
+@media(max-width:560px){.pyr,.pyr-r{gap:8px}.trust.pyr span{padding:7px 12px 7px 10px;font-size:14px}}
+.scene{position:absolute;inset:auto 0 0 0;height:62%;z-index:1;pointer-events:none}
+.scene svg{width:100%;height:100%;display:block}
+.hero-gap{flex:1;min-height:230px}
+
+/* calculator docked at the bottom */
+#calc{position:fixed;bottom:16px;right:max(16px,calc((100vw - 1240px)/2 - 40px));width:min(360px,calc(100vw - 32px));z-index:40;
+  background:var(--card);color:var(--ink);border-radius:16px;box-shadow:0 24px 60px rgba(4,22,56,.35),0 2px 6px rgba(4,22,56,.2);border:1px solid var(--line);max-height:calc(100dvh - 100px);display:flex;flex-direction:column}
+#calc .hd{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 18px;background:var(--deep);color:#fff;border-radius:16px 16px 0 0}
+#calc .hd b{flex:1;font-size:17px}
+#calc .hd small{display:block;font-weight:500;font-size:13px;opacity:.75}
+#calc-min{background:rgba(255,255,255,.14);color:#fff;padding:6px 12px;min-height:40px;font-size:14px}
+#calc .bd{padding:16px 18px 18px;overflow:auto}
+#calc.mini{width:auto}#calc.mini .bd{display:none}#calc.mini .hd{border-radius:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:10px;padding:4px;margin-bottom:14px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;text-align:center;padding:9px;border-radius:8px;cursor:pointer;font-size:15px}
+.seg input:checked+label{background:var(--blue);color:#fff}
+.seg input:focus-visible+label{outline:3px solid #ffb3bd}
+details{border:1.5px solid var(--line);border-radius:10px;padding:2px 12px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center}
+details[open]{padding-bottom:6px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;margin:8px 0}
+.chk input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none;accent-color:var(--blue)}
+.res{background:var(--tint);border-radius:12px;padding:14px}
+.res .big{font-size:34px;font-weight:800;line-height:1.05;color:var(--blue)}
+.res .kv{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:14px;margin-top:10px}
+.res .kv span:nth-child(even){font-weight:700;text-align:right}
+.slab{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;margin-top:6px}
+.slab i{display:block;height:10px;border-radius:5px;background:var(--blue);min-width:2px}
+.slab .tr{background:color-mix(in srgb,var(--blue) 15%,transparent);border-radius:5px}
+.fine{font-size:13px;color:var(--mute);margin:10px 0 0}
+@media(max-width:1079px),(pointer:coarse){
+  .hero-in{padding-right:0}.hero-gap{min-height:200px}
+}
+
+/* sections */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:32px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.svc svg{width:40px;height:40px;color:var(--blue);margin-bottom:12px}
+.svc p{color:var(--mute);margin:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin-top:36px;counter-reset:s}
+.step{border-top:4px solid var(--line);padding:16px 18px 0 0;position:relative}
+.step:first-child{border-color:var(--red)}
+.step b{display:block;font-size:18px;margin-bottom:4px}
+.step p{color:var(--mute);margin:0}
+.tint{background:var(--tint)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.val{background:var(--card);border-radius:12px;padding:18px;border:1px solid var(--line)}
+.val b{display:block;color:var(--blue);font-size:18px}
+.val p{margin:4px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:480px){.vals{grid-template-columns:minmax(0,1fr)}}
+/* founder: pop-out profile photo */
+.team-wrap{margin-top:clamp(36px,5vw,64px)}
+.team-h{font-size:24px;margin:34px 0 0;text-align:center}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:96px 24px;padding-top:90px}
+.member{margin:0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.member figcaption b{display:block;font-size:19px}
+.member figcaption span{color:var(--mute);font-size:15px}
+.pop{--d:220px;position:relative;width:var(--d);height:var(--d);margin:0 auto 26px;cursor:pointer;outline:0;z-index:2;-webkit-tap-highlight-color:transparent}
+.pop-ring{position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#0a4fb5,#38bdf8);box-shadow:0 0 0 10px rgba(10,79,181,.15),0 0 0 22px rgba(56,189,248,.08);transition:box-shadow .5s}
+.pop-ring::after{content:"";position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#9cc8f0,#5a8fd0 70%,#3f6fb0)}
+.pop-fig{position:absolute;left:50%;bottom:0;width:calc(var(--d)*1.4);height:calc(var(--d) + 180px);transform:translateX(-50%);pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) top/calc(var(--d) - 8px) calc(100% - var(--d)/2) no-repeat,radial-gradient(circle calc(var(--d)/2 - 4px) at 50% calc(100% - var(--d)/2),#000 99%,#0000 100%);
+  mask:linear-gradient(#000 0 0) top/calc(var(--d) - 8px) calc(100% - var(--d)/2) no-repeat,radial-gradient(circle calc(var(--d)/2 - 4px) at 50% calc(100% - var(--d)/2),#000 99%,#0000 100%)}
+.pop-fig img{position:absolute;left:50%;bottom:0;width:calc(var(--d)*.92);height:auto;transform:translateX(-50%) scale(1);transform-origin:50% 100%;transition:transform .55s cubic-bezier(.34,1.45,.5,1),filter .55s}
+.pop:hover .pop-fig img,.pop:focus-visible .pop-fig img,.pop.on .pop-fig img{transform:translateX(-50%) scale(1.45);filter:drop-shadow(0 18px 28px rgba(0,0,0,.55))}
+.pop:hover .pop-ring,.pop:focus-visible .pop-ring,.pop.on .pop-ring{box-shadow:0 0 0 12px rgba(10,79,181,.28),0 0 0 28px rgba(56,189,248,.14),0 0 60px rgba(10,79,181,.5)}
+@media(max-width:1100px){.pop{--d:190px}}
+@media(max-width:860px){.team{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:70px;gap:84px 16px}.pop{--d:200px}}
+@media(max-width:480px){.pop{--d:136px}.team{padding-top:56px;gap:64px 10px}.member figcaption b{font-size:16px}.member figcaption span{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.pop *{transition:none!important}}
+
+/* digital marketing */
+#digital{background:linear-gradient(160deg,#0a4fb5 0%,#0b5fd6 55%,#1a74e8 100%);color:#fff;position:relative;overflow:hidden}
+#digital .lead{color:#dce8fc}
+.dm-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:880px){.dm-top{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px}
+.stage{position:relative;min-height:470px;display:grid;place-items:center}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.16)}
+.phone{position:relative;z-index:2;width:250px;background:#0b1a33;border-radius:36px;padding:12px;box-shadow:0 30px 60px rgba(2,16,44,.5),inset 0 0 0 2px #2a3d60}
+.phone .scr{background:#fff;color:#0c1a33;border-radius:26px;overflow:hidden}
+.phone .notch{width:80px;height:18px;background:#0b1a33;border-radius:0 0 12px 12px;margin:0 auto 6px}
+.post{padding:0 12px 12px}
+.post .who{display:flex;gap:8px;align-items:center;font-size:13px;line-height:1.2}
+.post .who i{width:32px;height:32px;border-radius:50%;background:#0a4fb5;flex:none;display:grid;place-items:center}
+.post .who small{display:block;color:#66748c;font-size:13px}
+.ad{margin-top:10px;border-radius:14px;background:linear-gradient(160deg,#06285e,#0a4fb5);color:#fff;padding:16px 14px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+.ad b{font-size:20px;line-height:1.15}
+.ad span{align-self:flex-start;background:#d7263d;color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:8px}
+.acts{display:flex;justify-content:space-around;font-size:13px;font-weight:600;color:#4b5b77;padding-top:10px}
+.float{position:absolute;z-index:3;background:#fff;color:#0c1a33;border-radius:14px;padding:10px 14px;box-shadow:0 14px 30px rgba(2,16,44,.3);font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center}
+.float svg{width:28px;height:28px;flex:none}
+.f1{top:40px;left:2%}.f2{top:46%;right:0}.f3{bottom:40px;left:6%}
+@media(max-width:560px){.stage{min-height:500px;align-content:start;padding-top:56px}.f1{top:0;left:0}.f2{top:auto;bottom:0;right:0}.f3{bottom:0;left:0}.phone{width:220px}.ring{display:none}}
+.dm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:clamp(36px,5vw,64px)}
+.dm{background:#fff;color:#0c1a33;border-radius:16px;padding:22px}
+.dm svg{width:40px;height:40px;color:#d7263d;margin-bottom:10px}
+.dm p{color:#4b5b77;margin:0;font-size:15px}
+.pk-h{margin:clamp(40px,5vw,72px) 0 0;font-size:clamp(24px,2.6vw,32px)}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:20px}
+.pk{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.pk.hot{background:#fff;color:#0c1a33;border-color:#fff}
+.pk h3{font-size:22px;margin-bottom:4px}
+.pk .for{font-size:15px;opacity:.85;margin-bottom:14px}
+.pk ul{margin:0 0 20px;padding:0;list-style:none;flex:1}
+.pk li{padding:7px 0 7px 26px;position:relative;border-top:1px solid rgba(255,255,255,.18);font-size:15px}
+.pk.hot li{border-color:#e1e8f4}
+.pk li::before{content:"";position:absolute;left:2px;top:13px;width:12px;height:7px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg)}
+.pk.hot li::before{color:#d7263d}
+.pk .tag{align-self:flex-start;background:#d7263d;color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.pk .btn.ghost{color:#fff}
+#digital .fine{color:#cfe0fb}
+
+/* staff page */
+#staff{display:none}
+.staff-on main>section:not(#staff){display:none}
+.staff-on #staff{display:block}
+.st-hd{background:var(--deep);color:#fff}
+.st-hd .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.st-hd p{color:#cbdaf5;margin:0}
+.st-hd .cta{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-bottom:28px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kpi b{display:block;font-size:40px;line-height:1;color:var(--blue);margin-bottom:6px}
+.kpi span{color:var(--mute);font-weight:600;font-size:14px}
+.st-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:980px){.st-grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,24px);margin-bottom:24px}
+.panel h3{font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0 12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:700;padding:8px 6px;border-bottom:1.5px solid var(--line)}
+td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td select{min-height:38px;padding:4px 8px;font-size:14px;width:auto}
+.del{background:transparent;color:var(--red);padding:4px 10px;min-height:38px;font-size:14px}
+.empty{color:var(--mute);text-align:center;padding:22px 10px;border:1.5px dashed var(--line);border-radius:12px;margin:0}
+.enq{border-top:1px solid var(--line);padding:12px 0}
+.enq:first-child{border-top:0}
+.enq b{display:block}.enq small{color:var(--mute);font-size:13px;display:block}
+.enq p{margin:6px 0 0;font-size:15px}
+.dl{list-style:none;margin:0;padding:0}
+.dl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.dl li:first-child{border-top:0}
+.dl li span{font-weight:700;color:var(--blue);text-align:right}
+.st-body{padding-top:28px}
+.st-lay{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:88px;background:var(--deep);color:#fff;border-radius:16px;padding:16px 10px}
+.side-h{font-size:13px;font-weight:700;color:#a9c3ef;margin:0 10px 8px}
+.side-l{display:flex;flex-direction:column;gap:2px}
+.side button{justify-content:flex-start;background:transparent;color:#dbe7fb;font-weight:600;padding:10px 12px;border-radius:10px;width:100%;text-align:left;gap:12px;white-space:nowrap}
+.side button svg{width:20px;height:20px;flex:none}
+.side button:hover{background:rgba(255,255,255,.08);color:#fff}
+.side button.on{background:#fff;color:var(--deep)}
+.side button.wrap{white-space:normal;line-height:1.25}
+.side em{flex:none;font-style:normal;margin-left:auto;background:var(--red);color:#fff;font-size:13px;border-radius:999px;padding:0 8px;line-height:22px}
+.side .sub{display:none;padding-left:44px;font-size:15px}.side .sub.on{display:flex}
+.side-rep:has(.sub.on) button.on:not(.sub){background:rgba(255,255,255,.12);color:#fff}
+#side-out{margin-top:10px;border-top:1px solid rgba(255,255,255,.15);border-radius:0 0 10px 10px}
+.ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 24px}
+.lnk{background:none;color:var(--blue);padding:4px 0;min-height:0;font-size:14px}
+.mini-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.mini-row:first-child{border-top:0}.mini-row span{color:var(--mute);font-size:14px;text-align:right}
+@media(max-width:860px){.st-lay{grid-template-columns:minmax(0,1fr)}.side{position:static;padding:10px}.side-h{display:none}.side-l{flex-direction:row;overflow-x:auto}.side button{width:auto;flex:none}}
+
+.scroll{overflow-x:auto;max-width:100%}
+/* VAT bill portal */
+.vat-hd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
+@media(max-width:860px){.vat-hd{grid-template-columns:minmax(0,1fr)}}
+.vsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.vsteps li{border-top:4px solid var(--blue);padding-top:8px;font-weight:700;font-size:14px;line-height:1.3}
+.vsteps li:nth-child(4){border-color:var(--red)}
+@media(max-width:480px){.vsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,30px);box-shadow:0 10px 30px rgba(6,40,94,.08)}
+.vsec{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
+.vsec:first-child{border:0;padding:0;margin:0}
+.vsec h3{font-size:20px;display:flex;gap:10px;align-items:center}
+.vsec h3 i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.row5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0 14px}
+.vtabs{display:inline-flex;background:var(--tint);border-radius:12px;padding:4px;gap:4px;margin-bottom:12px;flex-wrap:wrap}
+.vtabs button{background:transparent;color:var(--ink);padding:8px 16px;min-height:40px}
+.vtabs button.on{background:var(--blue);color:#fff}
+.vtabs b{font-weight:700;margin-left:4px;opacity:.8}
+.bills{min-width:860px}
+.bills th{white-space:nowrap}
+.bills td{padding:4px}
+.bills input{min-height:40px;padding:6px 8px;font-size:15px}
+.bills .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.bills tfoot td{font-weight:800;border-bottom:0;padding:10px 6px}
+.rm{background:transparent;color:var(--red);padding:4px 8px;min-height:40px;font-size:20px}
+.addb{background:var(--tint);color:var(--blue);margin-top:10px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;display:block;font-weight:600;color:var(--mute)}
+.drop.over,.drop:hover{border-color:var(--blue);background:var(--tint)}
+.drop b{color:var(--blue)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+/* VAT portal: bills read from photos */
+.dcards{display:grid;gap:12px;margin-top:14px}
+.dcard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
+.dcard img{width:120px;height:140px;object-fit:cover;border-radius:10px;background:var(--tint);display:block}
+.dcard .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.dcard .top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dcard .top select{width:auto;min-height:36px;font-size:14px;padding:4px 8px}
+.dcard table{font-size:14px}.dcard .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dcard details{margin:10px 0 0;padding:2px 10px}
+.dst{font-weight:700;font-size:14px}
+.dst.busy{color:var(--blue)}.dst.ok{color:#11804a}.dst.bad{color:var(--red)}
+.dst.busy::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:6px;vertical-align:-1px;animation:dspin .8s linear infinite}
+@keyframes dspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.dst.busy::before{animation:none}}
+.dkv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px 14px;margin-top:10px;font-size:14px;font-weight:600}
+.dkv span{display:block;color:var(--mute);font-size:12.5px;font-weight:600}
+.dwarn{margin:10px 0 0;padding-left:18px;font-size:14px;color:light-dark(#9a5700,#ffbe5c)}
+.dok{color:#11804a;font-weight:600;font-size:14px;margin:10px 0 0}
+.dbtn{background:var(--tint);color:var(--blue);min-height:36px;padding:4px 12px;font-size:14px}
+.ai{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--blue);color:#fff;white-space:nowrap}
+.ai.man{background:var(--tint);color:var(--mute)}
+@media(max-width:560px){.dcard{grid-template-columns:minmax(0,1fr)}.dcard img{width:100%;height:200px}}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
+.th{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);position:relative}
+.th img{width:100%;height:110px;object-fit:cover;display:block;background:var(--tint)}
+.th select{border:0;border-top:1px solid var(--line);border-radius:0;min-height:38px;font-size:14px;padding:4px 8px}
+.th button{position:absolute;top:6px;right:6px;background:rgba(6,40,94,.85);color:#fff;min-height:30px;padding:2px 9px;border-radius:8px}
+.th .nm{font-size:13px;padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.vsum div{background:var(--tint);border-radius:12px;padding:12px 14px}
+.vsum span{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+.vsum b{font-size:20px}
+.vsum .net{background:var(--deep);color:#fff}.vsum .net span{color:#cbdaf5}
+.vfoot{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:20px}
+.vmsg{font-weight:600;flex:1;min-width:220px}
+.vmsg.ok{color:#11804a}.vmsg.bad{color:var(--red)}
+#v-mine{margin-top:28px}
+#v-login{max-width:600px}
+#v-login h3{font-size:20px}
+.vwho{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:14px;font-size:16px;position:sticky;top:78px;z-index:20;background:var(--deep);color:#fff;padding:10px 12px 10px 18px;border-radius:14px;box-shadow:0 10px 24px rgba(6,40,94,.25)}
+.vwho b{color:#fff}
+.vwho-b{display:flex;flex-wrap:wrap;gap:8px}
+.vpw-btn{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.45)}.vpw-btn:hover{background:rgba(255,255,255,.24)}
+#v-pwf{margin-bottom:16px}#v-pwf h3{margin-bottom:12px}#v-pwf .vfoot{gap:10px}
+#v-out{padding:8px 20px}
+.vwho[hidden]{display:none}
+.mine{display:grid;gap:8px;margin-top:10px}
+.mine div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px}
+.mine span{color:var(--mute);font-size:14px}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--blue)}
+.pill.done{background:#dff5e8;color:#11804a}
+.pill.wait{background:#fff1df;color:#b54708}
+@media(min-width:901px){.kpis.k6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#ov-vat .mini-row{cursor:pointer}#ov-vat .mini-row:hover b{text-decoration:underline}
+#ov-vat .mini-row span{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+/* staff: firm menu + pane */
+.side-firms{margin:12px 0 0;border-top:1px solid rgba(255,255,255,.15);padding:12px 10px 4px;border-radius:0 0 12px 12px}
+.side-firms.on{background:rgba(255,255,255,.08);border-radius:12px}
+.side-firms .side-h{margin:0 0 8px}
+.side-firms label{color:#cbdaf5;font-size:13px;margin:8px 0 4px}
+.side-firms select{background:#0b3474;color:#fff;border-color:rgba(255,255,255,.25);font-size:15px;min-height:42px}
+.side-firms select:focus{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.side-note{font-size:13px;color:#a9c3ef;margin:0 12px}
+.fhd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start}
+.fhd h3{margin:0}
+.fhd p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
+.gal a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.gal img{width:100%;height:100px;object-fit:cover;display:block}
+.subl{display:grid;gap:8px}
+.subl div{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px}
+.subl select{width:auto;min-height:38px;font-size:14px;padding:4px 8px}
+@media(max-width:860px){.side-firms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;margin-top:8px;padding:10px 4px 0}.side-firms .side-h,.side-firms .side-note:empty{display:none}.side-firms .side-note{grid-column:1/-1}#side-out{width:100%;margin:8px 0 0;justify-content:center;border-top:1px solid rgba(255,255,255,.15);border-radius:0}}
+
+/* reports */
+.side-rep{margin:12px 0 0;border-top:1px solid rgba(255,255,255,.15);padding-top:12px}
+.lgt{min-width:640px}.pl{min-width:640px}
+.lgt .num,.pl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lgt tfoot td{font-weight:800;border-bottom:0}
+.pl th,.pl td{padding:8px 10px}
+.pl td:nth-child(3),.pl th:nth-child(3){border-left:1.5px solid var(--line)}
+.pl tfoot td{font-weight:800;border-top:2px solid var(--ink);border-bottom:3px double var(--ink)}
+.pl .b{font-weight:700;color:var(--blue)}
+.fs{min-width:560px}.fs th,.fs td{padding:7px 10px}
+.fs .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;width:150px}
+.fs .grp td{font-weight:700;padding-top:14px;border-bottom:0}
+.fs .ind td:first-child{padding-left:28px}
+.fs .sub td{font-weight:700;color:var(--blue)}.fs .sub td:last-child{border-top:1.5px solid var(--ink)}
+.fs .fin td{font-weight:800;border-bottom:0}.fs .fin td:last-child{border-top:2px solid var(--ink);border-bottom:3px double var(--ink)}
+.pl-s{font-weight:800;margin:20px 0 8px}
+.pl-t{text-align:center;margin:0 0 12px}.pl-t b{display:block;font-size:18px}.pl-t span{color:var(--mute);font-size:14px}
+@media(max-width:860px){.side-rep{margin-top:8px;padding-top:8px}}
+
+.xlbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:6px}
+.xlbar .btn{color:var(--blue)}
+.xln{font-size:14px;color:var(--mute);font-weight:600}
+/* contact */
+.info{display:grid;gap:18px}
+.info div b{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.info div span{font-size:18px;font-weight:700}
+form.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+@media(max-width:560px){.row2{grid-template-columns:minmax(0,1fr)}}
+.note{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--tint);font-weight:600;display:none}
+.note.show{display:block}
+.wa-box{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-weight:500}
+.wa-box .field{margin:0;flex:1 1 170px;max-width:240px}
+.wa-btn{background:#0b7a3e;color:#fff}.wa-btn:hover{background:#08602f}.wa-btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.wa-btn svg{width:20px;height:20px;flex:none}
+.wa-hint{flex-basis:100%;font-size:13px;color:var(--mute);margin:0}
+.err{color:var(--red);font-size:13px;font-weight:600;min-height:0;margin-top:4px}
+
+footer{background:#041a3d;color:#c7d6ef;padding:36px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer a{color:#fff;text-decoration:none;font-weight:600;margin-right:16px}
+
+/* auth dialog */
+dialog{border:0;border-radius:18px;padding:0;width:min(440px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(3,15,38,.6)}
+.mpw-entry{background:var(--tint);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:15px;display:grid;gap:2px}
+.mpw-entry span{color:var(--mute);font-size:13px}
+.mpw-act{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+#mpw-x{position:absolute;right:10px;top:10px;background:transparent;color:#fff;font-size:24px;padding:4px 12px}
+.pw{position:relative}.pw input{padding-right:72px}
+.pwt{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;color:var(--blue);font-size:14px;min-height:36px;padding:4px 10px}
+.pwrule{font-size:13px;color:var(--mute);margin:-6px 0 12px}
+.dh{background:var(--deep);color:#fff;padding:20px 22px 0;position:relative}
+.dh h3{font-size:22px;margin:0 0 4px}.dh p{margin:0 0 14px;color:#cbdaf5;font-size:15px}
+#x{position:absolute;right:10px;top:10px;background:transparent;color:#fff;font-size:24px;padding:4px 12px}
+.tabs{display:flex;gap:4px}
+.tabs button{background:transparent;color:#cbdaf5;border-radius:10px 10px 0 0;padding:10px 18px}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink)}
+.db{padding:22px}
+.db form[hidden]{display:none}
+.db .btn{width:100%;margin-top:6px}
+.swap{text-align:center;font-size:14px;color:var(--mute);margin:14px 0 0}
+.swap button{background:none;color:var(--blue);padding:0 4px;min-height:0;text-decoration:underline}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- device-friendly layer ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,svg,video{max-width:100%}
+.logo{white-space:nowrap;min-width:0}
+.logo>span,.logo>div{min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* services: max 3 columns, digital marketing card spans the row */
+#svc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#svc-grid .svc:has(a[href="#digital"]){grid-column:1/-1;background:linear-gradient(135deg,var(--card),var(--tint))}
+.svc{transition:transform .2s,box-shadow .2s,border-color .2s,background-color .2s}
+.svc svg{transition:color .2s}
+@media(hover:hover){.svc:hover{transform:translateY(-6px);border-color:var(--blue);background-color:color-mix(in srgb,var(--blue) 4%,var(--card));box-shadow:0 0 0 1px var(--blue),0 26px 50px -12px color-mix(in srgb,var(--blue) 60%,transparent),0 10px 22px color-mix(in srgb,var(--blue) 22%,transparent)}.svc:hover svg{color:var(--red)}}
+@media(prefers-reduced-motion:reduce){.svc:hover{transform:none}}
+.steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.staff-on #calc{display:none}
+/* large screens */
+@media(min-width:1600px){.hero-in,.pyr,.nav{max-width:1360px}}
+/* laptops / tablets landscape */
+@media(max-width:1079px){
+  #svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-gap{min-height:110px;flex:0 0 auto}
+  #home{min-height:auto}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:719px){.pks{grid-template-columns:minmax(0,1fr)}}
+/* tablets portrait / large phones */
+@media(max-width:860px){
+  .band.st-hd{padding-top:24px;padding-bottom:24px}
+  .st-hd .wrap{gap:14px;align-items:flex-start}
+  .st-body{padding-top:18px}
+  .side{padding:10px}
+  .side-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;overflow:visible}
+  .side-l button{width:100%;white-space:normal;line-height:1.2;padding:10px;background:rgba(255,255,255,.06);min-height:46px}
+  .side-l button.on{background:#fff}
+  .side-firms{grid-template-columns:minmax(0,1fr);gap:0}
+  .side-firms label{margin-top:6px}
+  footer .wrap{flex-direction:column;align-items:flex-start;gap:14px}
+  footer .wrap>div:nth-child(2){display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{margin-right:0;padding:4px 0}
+}
+/* phones */
+@media(max-width:600px){
+  body{padding-bottom:72px}
+  .staff-on{padding-bottom:0}
+  .logo{font-size:15px;gap:8px}
+  .logo small{font-size:11.5px}
+  .logo svg,.logo img{width:34px;height:34px;flex:none}
+  .nav{gap:10px;min-height:60px}
+  .links{top:60px}
+  #svc-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .svc{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:16px}
+  .svc svg{width:34px;height:34px;margin:2px 0 0;grid-row:1/span 3}
+  .svc h3{margin:0 0 4px;font-size:17px}
+  .svc p{font-size:15px}
+  .steps{grid-template-columns:minmax(0,1fr);row-gap:18px}
+  .dm{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:16px}
+  .dm svg{width:34px;height:34px;margin:2px 0 0;grid-row:1/span 3}
+  .dm h3{margin:0 0 4px;font-size:17px}
+  .hero-gap{min-height:60px}
+  .trust span{font-size:13.5px;padding:7px 12px 7px 10px}
+  .pyr .btn{font-size:15px}
+  .cta .btn{flex:1 1 auto;justify-content:center}
+  #calc{bottom:10px;right:10px}
+  #calc:not(.mini){left:10px;width:auto;max-height:calc(100dvh - 80px)}
+  #calc.mini .hd{padding:8px 8px 8px 14px}
+  #calc.mini .hd small{display:none}
+  #calc.mini .hd b{font-size:15px}
+  #calc-min{min-height:36px}
+  .kpis{gap:10px}
+  .kpis>*{padding:14px}
+  .side-l{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .side-l button{font-size:14px;gap:8px}
+  .side-l button svg{width:18px;height:18px}
+  .st-hd h1,.st-hd h2{font-size:22px}
+  table{font-size:14px}
+  input,select,textarea{font-size:16px}
+}
+@media(max-width:600px){
+  .trust.pyr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+  .pyr-r{display:contents}
+  .pyr .btn{grid-column:1/-1;width:100%}
+  .pyr a:has(.hl){grid-column:1/-1;display:flex}
+  #home .hero-gap{display:none}
+  #home .scene{position:relative;inset:auto;order:2;height:240px;margin:20px calc(-1 * max(5vw,16px)) 0}
+  #home .trust.pyr{order:3;background:#041d47;margin:-1px calc(-1 * max(5vw,16px)) 0;width:auto;padding:8px max(5vw,16px) 28px}
+  .trust.pyr span{width:100%;justify-content:center;text-align:center;font-size:13px;padding:8px 8px 8px 6px;line-height:1.25}
+  .trust.pyr span::before{margin:0 7px 3px 0;flex:none}
+}
+@media(max-width:380px){
+  .logo{font-size:14px}.logo small{font-size:11px}
+  .kpi b{font-size:32px}
+}
+@media print{header,#calc,.side,footer{display:none!important}body{padding:0}}
+
+/* hero actions panel: tablets and desktops (phones keep their own layout) */
+@media(min-width:601px){
+  #home .trust.pyr{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:12px 10px;
+    width:fit-content;max-width:min(1240px,100%);margin:0 0 clamp(28px,4vh,48px) max(0px,calc((100% - 1240px)/2));
+    padding:20px 22px;border-radius:20px;background:rgba(4,22,56,.55);border:1px solid rgba(255,255,255,.18);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(2,12,34,.35)}
+  #home .pyr-r{display:contents}
+  #home .trust.pyr .btn{order:1;font-size:16px;min-height:48px;padding:12px 22px}
+  #home .trust.pyr::after{content:"";order:2;flex-basis:100%;height:1px;background:rgba(255,255,255,.16);margin:2px 0}
+  #home .trust.pyr>.pyr-r>span,#home .trust.pyr>.pyr-r>a:not(.btn){order:3}
+  #home .trust.pyr span{background:rgba(255,255,255,.08);box-shadow:none;border-color:rgba(255,255,255,.28);font-size:14px;padding:7px 14px 7px 11px}
+  #home .trust.pyr span.hl{background:#d7263d;border-color:#d7263d}
+  #home .trust.pyr a:not(.btn):hover span.hl{background:#b81d31}
+}
+@media(min-width:1080px) and (pointer:fine){#home .trust.pyr{max-width:calc(min(1240px,100%) - 400px)}}
+@media(min-width:1600px){#home .trust.pyr{margin-left:max(0px,calc((100% - 1360px)/2))}}
+@media(min-width:601px) and (max-width:1079px){
+  #home .hero-gap{min-height:250px}
+  #home .trust.pyr{padding:16px 18px;gap:10px 8px}
+  #home .trust.pyr span{font-size:13px;padding:6px 11px 6px 8px}
+  #home .trust.pyr span::before{margin-right:7px}
+}
+/* desktop: phone-style panel on the left, beside the temple */
+@media(min-width:900px){
+  #home .hero-gap{flex:0 0 clamp(20px,4vh,44px);min-height:0}
+  #home .trust.pyr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;
+    width:min(300px,100%);max-width:none;padding:18px;margin-bottom:clamp(28px,4vh,48px)}
+  #home .trust.pyr::after{display:none}
+  #home .trust.pyr .btn{grid-column:1/-1;width:100%;justify-content:center}
+  #home .trust.pyr a:not(.btn){grid-column:1/-1;display:flex;text-decoration:none}
+  #home .trust.pyr span{width:100%;justify-content:center;text-align:center;font-size:13px;padding:8px 6px 8px 4px;white-space:nowrap}
+  #home .trust.pyr span::before{flex:none;margin-right:6px}
+}
+@media(min-width:900px) and (max-width:1199px){#home .trust.pyr{width:min(263px,100%);padding:16px;gap:8px}#home .trust.pyr span{font-size:12px;padding:8px 4px 8px 2px}#home .trust.pyr span::before{margin-right:5px}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#home">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#fff"/><path d="M6 31 16 15l5 7 4-5 9 14z" fill="#0a4fb5"/><path d="M16 15l2.6 4.2-2.6-.9-2.4 1z" fill="#fff"/><rect x="22.5" y="11" width="5" height="5" fill="#d7263d"/><path d="M21.5 11.5 25 8l3.5 3.5z" fill="#d7263d"/></svg>
+      <span>Pathibhara Management<small>Nepal · Accounting &amp; tax</small></span>
+    </a>
+    <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <div class="links" id="links">
+      <a href="#home">Home</a>
+      <a href="#vat">VAT Bill Portal</a>
+      <a href="#digital">Digital Marketing</a>
+      <a href="#about">About us</a>
+      <a href="#contact">Contact us</a>
+      <a id="who" href="#staff" hidden>Staff page</a>
+      <button class="btn" id="nav-auth">Sign in</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section id="staff" aria-label="Staff page">
+  <div class="band st-hd">
+    <div class="wrap">
+      <div>
+        <h1 id="st-hi">Staff dashboard</h1>
+        <p id="st-date"></p>
+      </div>
+      <div class="cta">
+        
+      </div>
+    </div>
+  </div>
+  <div class="band st-body">
+    <div class="wrap st-lay">
+      <nav class="side" aria-label="Dashboard menu">
+        <p class="side-h">Dashboard menu</p>
+        <div class="side-l">
+          <button data-pane="overview" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+          <button data-pane="cci" class="wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 16.5a3.5 3.5 0 0 1 7 0M15 10h3M15 13.5h3"/></svg>Current Client Info<em id="n-cci">0</em></button>
+          <button data-pane="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11h5M19.5 8.5v5"/></svg>Customer records<em id="n-rec">0</em></button>
+          <button data-pane="enquiries"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Website enquiries<em id="n-enq">0</em></button>
+          <button data-pane="clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>Client registration<em id="n-cli">0</em></button>
+          <button data-pane="staffreg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 17.5a4.5 4.5 0 0 1 9 0"/></svg>Staff registration<em id="n-stf">0</em></button>
+          <button data-pane="checklist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Compliance checklist</button>
+        </div>
+        <div class="side-firms" id="side-firms">
+          <p class="side-h">VAT clients</p>
+          <label for="sf-firm">Firm</label>
+          <select id="sf-firm"><option value="">Select a firm</option></select>
+          <label for="sf-type">Details</label>
+          <select id="sf-type"><option value="sales">Sales items details</option><option value="purchase">Purchase items details</option></select>
+          <p class="side-note" id="sf-note"></p>
+        </div>
+        <div class="side-rep">
+          <p class="side-h">PMN Report Portal</p>
+          <div class="side-l">
+            <button data-pane="exp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M12 3v9M9 9l3 3 3-3"/></svg>Expense ledger<em id="lg-exp-n">0</em></button>
+            <button data-pane="inc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M12 15V6M9 9l3-3 3 3"/></svg>Income ledger<em id="lg-inc-n">0</em></button>
+            <button data-pane="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></svg>P/L report</button>
+          </div>
+        </div>
+        <div class="side-rep">
+          <p class="side-h">Audit Portal</p>
+          <div class="side-l">
+            <button data-pane="audit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11l2 2 3.5-4"/></svg>Audit Portal</button>
+          </div>
+        </div>
+        <button id="side-out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Sign out</button>
+      </nav>
+      <div class="st-main">
+        <div data-p="overview">
+          <div class="kpis k6">
+            <div class="kpi"><b id="k-rec">0</b><span>Customer records</span></div>
+            <div class="kpi"><b id="k-open">0</b><span>Jobs not yet filed</span></div>
+            <div class="kpi"><b id="k-enq">0</b><span>Website enquiries</span></div>
+            <div class="kpi"><b id="k-vat">0</b><span>VAT submissions</span></div>
+            <div class="kpi"><b id="k-ird" style="color:#11804a">0</b><span>Entered in IRD</span></div>
+            <div class="kpi"><b id="k-wait" style="color:#b54708">0</b><span>Waiting for IRD entry</span></div>
+          </div>
+          <div class="ov">
+            <div class="panel"><h3>Recent customers <button class="lnk" data-go="records">View all</button></h3><div id="ov-rec"></div></div>
+            <div class="panel"><h3>Latest enquiries <button class="lnk" data-go="enquiries">View all</button></h3><div id="ov-enq"></div></div>
+            <div class="panel"><h3>Latest VAT submissions <span class="fine" style="font-weight:500;font-size:13px">waiting for IRD entry</span></h3><div id="ov-vat"><p class="empty">No VAT submissions yet.</p></div></div>
+          </div>
+        </div>
+        <div data-p="cci" hidden>
+          <div class="panel">
+            <h3>Current Client Info</h3>
+            <p class="fine" style="margin:0 0 14px">All current clients in one place, from Customer records and the VAT portal client accounts. Entries with the same PAN are shown as one client. To add or change a client, use Customer records or Client registration.</p>
+            <div class="kpis" style="margin-bottom:14px">
+              <div class="kpi"><b id="cci-k-all">0</b><span>Current clients</span></div>
+              <div class="kpi"><b id="cci-k-open">0</b><span>With jobs not yet filed</span></div>
+              <div class="kpi"><b id="cci-k-vat">0</b><span>With a VAT portal account</span></div>
+            </div>
+            <div class="field"><label for="cci-find">Search clients</label><input id="cci-find" type="search" placeholder="Name, PAN, mobile or user ID"></div>
+            <div id="cci-list"></div>
+            <div class="xlbar"><button type="button" class="btn ghost" id="cci-xl">Export to Excel</button><span class="xln" id="cci-xln" role="status"></span></div>
+          </div>
+        </div>
+        <div data-p="records" hidden>
+          <div class="panel" id="st-records">
+            <h3>Customer records</h3>
+            <form id="rec-form" novalidate>
+              <div class="row3">
+                <div class="field"><label for="cr-name">Customer or business name</label><input id="cr-name" autocomplete="off"></div>
+                <div class="field"><label for="cr-pan">PAN</label><input id="cr-pan" inputmode="numeric" maxlength="9" placeholder="9 digits" autocomplete="off"></div>
+                <div class="field"><label for="cr-mobile">Mobile number</label><input id="cr-mobile" inputmode="tel" placeholder="98XXXXXXXX" autocomplete="off"></div>
+              </div>
+              <div class="row3">
+                <div class="field"><label for="cr-svc">Service</label><select id="cr-svc"><option>Bookkeeping</option><option>Income tax filing</option><option>VAT returns</option><option>Payroll and SSF</option><option>Audit support</option><option>Company registration</option><option>Business advisory</option><option>Digital marketing</option></select></div>
+                <div class="field"><label for="cr-status">Status</label><select id="cr-status"><option>New</option><option>In progress</option><option>Filed</option></select></div>
+                <div class="field"><label>&nbsp;</label><button class="btn" type="submit" style="width:100%">Save record</button></div>
+              </div>
+              <div class="err" id="cr-err"></div>
+            </form>
+            <div class="field" style="margin-top:10px"><label for="cr-find">Search records</label><input id="cr-find" type="search" placeholder="Name, PAN or mobile"></div>
+            <div id="rec-list"></div>
+          </div>
+        </div>
+        <div data-p="enquiries" hidden>
+          <div class="panel"><h3>Website enquiries</h3><div id="enq-list"></div></div>
+        </div>
+        <div data-p="clients" hidden>
+          <div class="panel">
+            <h3>Client registration</h3>
+            <p class="fine" style="margin:0 0 14px">Create a user ID and password for each VAT client. Clients need them to sign in to the VAT bill portal.</p>
+            <form id="cl-form" novalidate>
+              <div class="row3">
+                <div class="field"><label for="cl-firm">Firm name</label><input id="cl-firm" autocomplete="off"></div>
+                <div class="field"><label for="cl-pan">PAN / VAT number</label><input id="cl-pan" inputmode="numeric" maxlength="9" placeholder="9 digits" autocomplete="off"></div>
+                <div class="field"><label for="cl-mobile">Mobile number (WhatsApp)</label><input id="cl-mobile" inputmode="tel" placeholder="98XXXXXXXX" autocomplete="off"></div>
+              </div>
+              <div class="row3">
+                <div class="field"><label for="cl-user">User ID</label><input id="cl-user" autocomplete="off" placeholder="e.g. himalayatraders"></div>
+                <div class="field"><label for="cl-pass">Password</label><input id="cl-pass" autocomplete="new-password"><button type="button" class="lnk" id="cl-gen">Make a new password</button></div>
+                <div class="field"><label>&nbsp;</label><button class="btn" type="submit" style="width:100%">Register client</button></div>
+              </div>
+              <p class="pwrule">Passwords need at least 10 characters, with letters and numbers, and must not contain the user ID.</p>
+              <div class="err" id="cl-err"></div>
+              <div class="note" id="cl-note" style="margin-bottom:12px"></div>
+            </form>
+            <div id="cl-list"></div>
+          </div>
+        </div>
+        <div data-p="staffreg" hidden>
+          <div class="panel">
+            <h3>Staff registration</h3>
+            <p class="fine" style="margin:0 0 14px">Register each staff member here. Only registered staff can sign in from the main menu, with their user name and password. Staff also need Editor access to this site on claude.ai.</p>
+            <form id="sr-form" novalidate>
+              <div class="row3">
+                <div class="field"><label for="sr-name">Full name</label><input id="sr-name" autocomplete="off"></div>
+                <div class="field"><label for="sr-user">User name</label><input id="sr-user" autocomplete="off"></div>
+                <div class="field"><label for="sr-mobile">Mobile number</label><input id="sr-mobile" inputmode="tel" placeholder="98XXXXXXXX" autocomplete="off"></div>
+                <div class="field"><label for="sr-pass">Password</label><input id="sr-pass" autocomplete="new-password"><button type="button" class="lnk" id="sr-gen">Make a new password</button></div>
+              </div>
+              <p class="pwrule">Passwords need at least 10 characters, with letters and numbers, and must not contain the user name.</p>
+              <button class="btn" type="submit">Register staff</button>
+              <div class="err" id="sr-err"></div>
+              <div class="note" id="sr-note" style="margin-bottom:12px"></div>
+            </form>
+            <div id="sr-list" style="margin-top:14px"></div>
+          </div>
+        </div>
+        <div data-p="firm" hidden>
+          <div class="panel">
+            <div class="fhd">
+              <div><h3 id="f-name">Firm</h3><p id="f-meta"></p></div>
+              <span class="pill" id="f-kind" style="font-size:15px;padding:6px 14px">Sales items details</span>
+            </div>
+            <div class="row5" style="margin-top:14px">
+              <div class="field"><label for="f-period">Month</label><select id="f-period"></select></div>
+              <div class="field"><label>&nbsp;</label><button type="button" class="btn" id="f-xl" style="width:100%">Export firm to Excel</button></div>
+              <div class="field"><label>&nbsp;</label><button type="button" class="btn ghost" id="f-xl-all" style="width:100%;color:var(--blue)">Export all firms</button></div>
+              <div class="field"><label>&nbsp;</label><button type="button" class="btn ghost" id="f-copy" style="width:100%;color:var(--blue)">Copy table</button></div>
+            </div>
+            <div class="vsum" id="f-sum" style="margin-bottom:14px"></div>
+            <div class="scroll"><div id="f-table"></div></div>
+            <p class="fine" id="f-copied"></p>
+          </div>
+          <div class="panel"><h3>Bill photos</h3><div id="f-gal"></div></div>
+          <div class="panel"><h3>Submissions</h3><div class="subl" id="f-subs"></div></div>
+        </div>
+        <div data-p="audit" hidden>
+          <div class="panel">
+            <h3>Audit Portal</h3>
+            <p class="empty">Nothing here yet.</p>
+          </div>
+        </div>
+        <div data-p="checklist" hidden>
+          <div class="panel">
+            <h3>Monthly compliance checklist</h3>
+            <ul class="dl" id="dl"></ul>
+            <p class="fine">General Nepal deadlines; confirm current rules with the IRD and SSF.</p>
+          </div>
+        </div>
+        <p class="fine">Records and enquiries are saved in this browser only until the site is connected to a server.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="home" class="band">
+  <div class="hero-in">
+    <h1>Accounting, tax and digital marketing for Nepali businesses</h1>
+    <p class="lead">Pathibhara Management Nepal keeps your books, VAT, income tax, payroll and audits in order, and grows your business online with social media, search and ads.</p>
+  </div>
+  <div class="hero-gap"></div>
+  <div class="trust pyr">
+    <div class="pyr-r"><a class="btn" href="#contact">Book a consultation</a></div>
+    <div class="pyr-r"><a class="btn ghost" href="#services">Our services</a><span>IRD tax filing</span></div>
+    <div class="pyr-r"><span>VAT returns</span><span>SSF payroll</span><span>Audit support</span><a href="#digital" style="text-decoration:none"><span class="hl">Digital marketing</span></a></div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9d2f6"/></linearGradient>
+        <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8db4ee"/><stop offset="1" stop-color="#6f9fe4"/></linearGradient>
+        <linearGradient id="hill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f3f8f"/><stop offset="1" stop-color="#072d6b"/></linearGradient>
+      </defs>
+      <circle cx="1180" cy="120" r="54" fill="#fff" opacity=".9"/>
+      <circle cx="1180" cy="120" r="90" fill="#fff" opacity=".12"/>
+      <!-- far Himalaya -->
+      <path d="M0 330 120 230 190 270 300 150 380 220 470 120 560 230 640 190 760 70 860 200 960 140 1060 240 1160 160 1260 250 1350 190 1440 240V520H0z" fill="url(#far)"/>
+      <path d="M300 150 330 190 312 186 300 200 285 184 268 196zM470 120 505 168 485 162 470 178 452 160 438 170zM760 70 806 136 782 128 762 150 742 126 718 138zM960 140 990 180 972 176 958 190 944 174 930 182zM1160 160 1190 198 1172 194 1160 208 1146 192 1132 200z" fill="url(#snow)"/>
+      <!-- mid range -->
+      <path d="M0 400 140 330 260 370 400 300 540 360 660 320 820 380 980 310 1120 370 1260 320 1440 380V520H0z" fill="#3b78d6" opacity=".9"/>
+      <!-- Pathibhara hill with temple -->
+      <path d="M-20 520 C 200 470, 380 420, 520 330 C 600 280, 650 262, 700 262 C 760 262, 820 290, 900 350 C 1040 450, 1250 480, 1460 500 V520z" fill="url(#hill)"/>
+      <path d="M700 262 C 760 262, 820 290, 900 350 C 1040 450, 1250 480, 1460 500 V520 H 980 C 900 430, 800 330, 700 262z" fill="#062457" opacity=".55"/>
+      <!-- prayer flags -->
+      <path d="M560 300 Q 640 250 700 236" fill="none" stroke="#d9e6fb" stroke-width="1.5"/>
+      <g>
+        <path d="M578 290l10-5 4 12-11 4z" fill="#3f8cff"/><path d="M598 280l10-5 4 12-11 4z" fill="#fff"/><path d="M618 270l10-4 3 12-11 3z" fill="#d7263d"/><path d="M638 261l10-4 3 12-10 3z" fill="#2fb36b"/><path d="M658 253l10-3 2 12-10 2z" fill="#ffd23f"/><path d="M678 246l10-3 2 12-10 2z" fill="#3f8cff"/>
+      </g>
+      <!-- temple -->
+      <g transform="translate(700 262)">
+        <rect x="-26" y="-34" width="52" height="34" fill="#f4f7fc"/>
+        <rect x="-26" y="-34" width="18" height="34" fill="#dfe7f4"/>
+        <rect x="-8" y="-20" width="16" height="20" fill="#7a2230"/>
+        <path d="M-40 -32 0 -62 40 -32z" fill="#d7263d"/>
+        <path d="M0 -62 40 -32H10z" fill="#a8172b"/>
+        <rect x="-18" y="-72" width="36" height="12" fill="#f4f7fc"/>
+        <path d="M-28 -70 0 -92 28 -70z" fill="#d7263d"/>
+        <path d="M0 -92 28 -70H8z" fill="#a8172b"/>
+        <path d="M0 -92v-14" stroke="#ffd23f" stroke-width="3"/>
+        <circle cx="0" cy="-108" r="4" fill="#ffd23f"/>
+      </g>
+      <!-- foreground ridge -->
+      <path d="M0 470 C 200 440, 340 470, 520 480 C 760 494, 980 462, 1180 476 C 1300 484, 1380 470, 1440 466 V520H0z" fill="#041d47"/>
+    </svg>
+  </div>
+</section>
+
+<section id="services" class="band">
+  <div class="wrap">
+    <h2>Everything your books need, under one roof</h2>
+    <p class="lead">From your first PAN registration to the year-end audit, our team handles the paperwork and deadlines and explains every figure in plain language.</p>
+    <div class="grid" id="svc-grid"></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section id="vat" class="band tint">
+  <div class="wrap">
+    <div class="vat-hd">
+      <div>
+        <h2>VAT bill portal</h2>
+        <p class="lead" style="margin:0">Send us your monthly VAT sales and purchase bills here. Our team checks every bill and enters them in the Inland Revenue Department system at ird.gov.np for you.</p>
+      </div>
+      <ol class="vsteps"><li>Firm details</li><li>Sales and purchase bills</li><li>Bill photos</li><li>Submit</li></ol>
+    </div>
+    <div class="vcard" id="v-login">
+      <h3>Client sign in</h3>
+      <p class="fine" style="margin:0 0 14px">Use the user ID and password our office gave you. Not registered yet? <a href="#contact">Contact us</a> and we will set up your account.</p>
+      <form id="vl-form" novalidate>
+        <div class="row2">
+          <div class="field"><label for="vl-user">User ID</label><input id="vl-user" autocomplete="username"></div>
+          <div class="field"><label for="vl-pass">Password</label><div class="pw"><input id="vl-pass" type="password" autocomplete="current-password"><button type="button" class="pwt" data-pwt="vl-pass">Show</button></div></div>
+        </div>
+        <div class="err" id="vl-err" role="alert"></div>
+        <button class="btn" type="submit">Sign in to the portal</button>
+      </form>
+    </div>
+    <div id="v-app" hidden>
+    <div class="vwho" id="v-who"><span>Signed in as <b id="v-who-n"></b></span><span class="vwho-b"><button type="button" class="btn vpw-btn" id="v-chpw" aria-expanded="false" aria-controls="v-pwf">Change password</button><button type="button" class="btn" id="v-out">Sign out</button></span></div>
+    <div class="note" id="v-pw-note" role="status" style="margin:0 0 14px"></div>
+    <form class="vcard" id="v-pwf" hidden novalidate>
+      <h3>Change password</h3>
+      <div class="row3">
+        <div class="field"><label for="vp-cur">Current password</label><div class="pw"><input id="vp-cur" type="password" autocomplete="current-password"><button type="button" class="pwt" data-pwt="vp-cur">Show</button></div></div>
+        <div class="field"><label for="vp-new">New password</label><div class="pw"><input id="vp-new" type="password" autocomplete="new-password"><button type="button" class="pwt" data-pwt="vp-new">Show</button></div></div>
+        <div class="field"><label for="vp-new2">Confirm new password</label><input id="vp-new2" type="password" autocomplete="new-password"></div>
+      </div>
+      <p class="pwrule">At least 10 characters, with letters and numbers, and not containing your user ID.</p>
+      <div class="err" id="vp-err" role="alert"></div>
+      <div class="vfoot"><button class="btn" type="submit" id="vp-go">Save new password</button><button type="button" class="btn ghost" id="vp-x">Cancel</button></div>
+    </form>
+    <form id="vat-form" class="vcard" novalidate>
+      <div class="vsec">
+        <h3><i>1</i>Firm details</h3>
+        <div class="row5">
+          <div class="field"><label for="v-firm">Firm name</label><input id="v-firm" autocomplete="organization"></div>
+          <div class="field"><label for="v-pan">PAN / VAT number</label><input id="v-pan" inputmode="numeric" maxlength="9" placeholder="9 digits" autocomplete="off"></div>
+          <div class="field"><label for="v-mobile">Mobile number</label><input id="v-mobile" inputmode="tel" placeholder="98XXXXXXXX" autocomplete="tel"></div>
+          <div class="field"><label for="v-fy">Fiscal year</label><select id="v-fy"><option>2081/82</option><option>2082/83</option><option selected>2083/84</option></select></div>
+          <div class="field"><label for="v-month">VAT month</label><select id="v-month"><option>Shrawan</option><option>Bhadra</option><option>Ashwin</option><option>Kartik</option><option selected>Mangsir</option><option>Poush</option><option>Magh</option><option>Falgun</option><option>Chaitra</option><option>Baisakh</option><option>Jestha</option><option>Asar</option></select></div>
+        </div>
+      </div>
+      <div class="vsec">
+        <h3><i>2</i>Sales and purchase bills</h3>
+        <div class="vtabs" role="tablist">
+          <button type="button" role="tab" data-vt="sales" class="on">Sales bills<b id="vc-sales">0</b></button>
+          <button type="button" role="tab" data-vt="purchase">Purchase bills<b id="vc-purchase">0</b></button>
+        </div>
+        <div class="scroll">
+          <table class="bills">
+            <thead><tr><th>Source</th><th>Bill no.</th><th>Bill date (BS)</th><th id="v-party-h">Buyer name</th><th id="v-ppan-h">Buyer PAN</th><th>Taxable amount (Rs)</th><th>VAT %</th><th>VAT (Rs)</th><th>Total (Rs)</th><th></th></tr></thead>
+            <tbody id="v-rows"></tbody>
+            <tfoot><tr><td colspan="5">Total</td><td class="num" id="vt-amt">0</td><td></td><td class="num" id="vt-vat">0</td><td class="num" id="vt-tot">0</td><td></td></tr></tfoot>
+          </table>
+        </div>
+        <button type="button" class="addb" id="v-add">+ Add another bill</button>
+      </div>
+      <div class="vsec">
+        <h3><i>3</i>Bill photos</h3>
+        <p class="fine" style="margin:-4px 0 12px">Upload a photo of each bill and Claude reads it for you: bill number, date, buyer or supplier, PAN and amounts are filled into the bill table above automatically. Check every entry before you submit.</p>
+        <div class="field" style="max-width:380px"><span style="display:block;font-weight:600;font-size:14px;margin-bottom:4px">New photos are</span>
+          <div class="seg" role="radiogroup" aria-label="Bill type for new photos"><input type="radio" name="v-up" id="v-up-s" checked><label for="v-up-s">Sales bills</label><input type="radio" name="v-up" id="v-up-p"><label for="v-up-p">Purchase bills</label></div>
+        </div>
+        <label class="drop" id="v-drop"><input type="file" id="v-files" accept="image/*" multiple><b>Choose bill photos</b> or drop them here<br><span style="font-weight:500;font-size:14px">One bill per photo, JPG or PNG. Keep the whole bill in view and the text sharp.</span></label>
+        <label class="fine" style="display:flex;gap:8px;align-items:center;margin:10px 0 0;font-weight:600"><input type="checkbox" id="v-autoread" checked style="width:18px;height:18px;min-height:0">Read bills from photos automatically</label>
+        <p class="fine" id="v-ai-note" style="margin-top:4px">Claude reads one photo at a time; each bill takes about 10 to 40 seconds. If your firm's PAN is on the bill, it is also sorted into sales or purchase for you.</p>
+        <div class="dcards" id="v-thumbs"></div>
+      </div>
+      <div class="vsec">
+        <h3><i>4</i>Check and submit</h3>
+        <div class="vsum">
+          <div><span>Sales (taxable)</span><b id="s-st">Rs 0</b></div>
+          <div><span>Output VAT on sales</span><b id="s-sv">Rs 0</b></div>
+          <div><span>Purchases (taxable)</span><b id="s-pt">Rs 0</b></div>
+          <div><span>Input VAT on purchases</span><b id="s-pv">Rs 0</b></div>
+          <div class="net"><span id="s-nl">VAT payable</span><b id="s-net">Rs 0</b></div>
+        </div>
+        <div class="vfoot">
+          <button class="btn" type="submit" id="v-submit">Submit bills</button>
+          <div class="vmsg" id="v-msg" role="status"></div>
+        </div>
+        <p class="fine">Your bills are visible only to you and our staff. Unsent bills are kept on this device until you submit. Bill photos are sent to Claude only to read them.</p>
+      </div>
+    </form>
+    </div>
+  </div>
+</section>
+
+<section id="digital" class="band">
+  <div class="wrap">
+    <div class="dm-top">
+      <div>
+        <h2>Digital marketing that brings customers to your door</h2>
+        <p class="lead">We already know your numbers. Now we help you grow them, with social media, search and ads run by people who understand your budget and your market in Nepal.</p>
+        <div class="chips"><span>Facebook &amp; Instagram</span><span>TikTok</span><span>Google Search &amp; Maps</span><span>YouTube</span><span>Websites</span><span>Viber &amp; WhatsApp</span></div>
+        <div class="cta">
+          <a class="btn" href="#contact" data-svc="Digital marketing">Get a free marketing review</a>
+          <a class="btn ghost" href="#packages">See packages</a>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="ring" style="width:440px;height:440px"></div>
+        <div class="ring" style="width:320px;height:320px;border-color:rgba(255,255,255,.24)"></div>
+        <div class="phone"><div class="scr">
+          <div class="notch"></div>
+          <div class="post">
+            <div class="who"><i><svg width="20" height="20" viewBox="0 0 40 40"><path d="M6 31 16 15l5 7 4-5 9 14z" fill="#fff"/><rect x="22.5" y="11" width="5" height="5" fill="#d7263d"/></svg></i><div><b>Pathibhara Management</b><small>Sponsored</small></div></div>
+            <div class="ad"><b>VAT return due on the 25th? We file it for you.</b><span>Book now</span></div>
+            <div class="acts"><span>Like</span><span>Comment</span><span>Share</span></div>
+          </div>
+        </div></div>
+        <div class="float f1"><svg viewBox="0 0 24 24" fill="none" stroke="#0a4fb5" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Found on Google</div>
+        <div class="float f2"><svg viewBox="0 0 24 24" fill="none" stroke="#d7263d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 10 13l4 4 6-8"/><path d="M15 9h5v5"/></svg>More enquiries</div>
+        <div class="float f3"><svg viewBox="0 0 24 24" fill="none" stroke="#0a4fb5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>New message</div>
+      </div>
+    </div>
+    <div class="dm-grid" id="dm-grid"></div>
+    <h3 class="pk-h" id="packages">Packages for every stage</h3>
+    <div class="pks" id="pks"></div>
+    <p class="fine">Every package is quoted to your goals and ad budget. Ad spend is paid directly to the platform.</p>
+  </div>
+</section>
+
+<section id="about" class="band tint">
+  <div class="wrap two">
+    <div>
+      <h2>About us</h2>
+      <p class="lead">Pathibhara Management Nepal is an accounting and management consultancy serving businesses, startups, NGOs and individuals across Nepal.</p>
+      <p>We take our name from Pathibhara, the hilltop shrine above Taplejung that pilgrims climb for blessings and a clear view of the Himalaya. We want to give our clients the same thing: a clear view of their finances, and the confidence that comes with it.</p>
+      <p>Our accountants work with the Income Tax Act, VAT Act, Labour Act and Social Security Fund rules every day, so you get filings that are correct and on time, and advice you can act on.</p>
+      <a class="btn" href="#contact">Talk to our team</a>
+    </div>
+    <div class="vals" id="vals"></div>
+  </div>
+  <div class="wrap team-wrap">
+    <div class="team">
+      <figure class="member">
+        <div class="pop" tabindex="0" role="img" aria-label="Dipesh Dhungel, Founder">
+          <div class="pop-ring"></div>
+          <div class="pop-fig"><img src="images/founder-cutout.webp" alt="Dipesh Dhungel, Founder" width="720" height="720" decoding="async" loading="lazy"></div>
+        </div>
+        <figcaption><b>Dipesh Dhungel</b><span>Founder</span></figcaption>
+      </figure>
+      <figure class="member">
+        <div class="pop" tabindex="0" role="img" aria-label="Co-founder, photo to be added">
+          <div class="pop-ring"></div>
+          <div class="pop-fig"><img src="images/profile-placeholder.svg" alt="Co-founder, photo to be added" width="720" height="720" decoding="async" loading="lazy"></div>
+        </div>
+        <figcaption><b>Co-founder</b><span>Pathibhara Management Nepal</span></figcaption>
+      </figure>
+      <figure class="member">
+        <div class="pop" tabindex="0" role="img" aria-label="Staff member, photo to be added">
+          <div class="pop-ring"></div>
+          <div class="pop-fig"><img src="images/profile-placeholder.svg" alt="Staff member, photo to be added" width="720" height="720" decoding="async" loading="lazy"></div>
+        </div>
+        <figcaption><b>Staff member</b><span>Pathibhara Management Nepal</span></figcaption>
+      </figure>
+      <figure class="member">
+        <div class="pop" tabindex="0" role="img" aria-label="Staff member, photo to be added">
+          <div class="pop-ring"></div>
+          <div class="pop-fig"><img src="images/profile-placeholder.svg" alt="Staff member, photo to be added" width="720" height="720" decoding="async" loading="lazy"></div>
+        </div>
+        <figcaption><b>Staff member</b><span>Pathibhara Management Nepal</span></figcaption>
+      </figure>
+    </div>
+    <h3 class="team-h">Meet our team</h3>
+  </div>
+</section>
+
+
+<section id="contact" class="band tint">
+  <div class="wrap two">
+    <div>
+      <h2>Contact us</h2>
+      <p class="lead">Tell us about your business and we will reply within one working day.</p>
+      <div class="info">
+        <div><b>Office</b><span>New Baneshwor, Kathmandu, Nepal</span></div>
+        <div><b>Phone</b><span><a href="tel:+97715550123">+977 1-5550123</a></span></div>
+        <div><b>Email</b><span><a href="mailto:info@pathibhara.example">info@pathibhara.example</a></span></div>
+        <div><b>Office hours</b><span>Sunday to Friday, 10:00 to 17:00</span></div>
+      </div>
+      <p class="fine">Sample contact details; replace with your own.</p>
+    </div>
+    <form class="card" id="contact-form" novalidate>
+      <div class="row2">
+        <div class="field"><label for="ct-name">Full name</label><input id="ct-name" autocomplete="name" required></div>
+        <div class="field"><label for="ct-phone">Mobile number</label><input id="ct-phone" inputmode="tel" autocomplete="tel" placeholder="98XXXXXXXX"></div>
+      </div>
+      <div class="field"><label for="ct-email">Email</label><input id="ct-email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="ct-svc">Service needed</label>
+        <select id="ct-svc"><option>Bookkeeping</option><option>Income tax filing</option><option>VAT registration and returns</option><option>Payroll and SSF</option><option>Audit support</option><option>Company registration</option><option>Business advisory</option><option>Digital marketing</option></select></div>
+      <div class="field"><label for="ct-msg">Message</label><textarea id="ct-msg" rows="4"></textarea></div>
+      <div class="err" id="ct-err"></div>
+      <button class="btn" type="submit">Send enquiry</button>
+      <div class="note" id="ct-note"></div>
+    </form>
+  </div>
+</section>
+    <aside id="calc" aria-label="Income tax calculator">
+      <div class="hd">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg>
+        <b>Tax calculator<small>Nepal personal income tax</small></b>
+        <button id="calc-min" aria-expanded="true">Hide</button>
+      </div>
+      <div class="bd">
+        <div class="field">
+          <label for="c-income">Annual income (Rs)</label>
+          <input id="c-income" inputmode="numeric" value="12,00,000" autocomplete="off">
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Assessment type">
+          <input type="radio" name="status" id="c-single" checked><label for="c-single">Individual</label>
+          <input type="radio" name="status" id="c-couple"><label for="c-couple">Couple</label>
+        </div>
+        <details>
+          <summary>Deductions and rebates</summary>
+          <div class="field"><label for="c-ret">Retirement fund – CIT / EPF / SSF (Rs)</label><input id="c-ret" inputmode="numeric" value="1,20,000"></div>
+          <div class="field"><label for="c-life">Life insurance premium (Rs, max 40,000)</label><input id="c-life" inputmode="numeric" value="25,000"></div>
+          <div class="field"><label for="c-health">Health insurance premium (Rs, max 20,000)</label><input id="c-health" inputmode="numeric" value="0"></div>
+          <label class="chk"><input type="checkbox" id="c-ssf">Contributor to Social Security Fund (1% slab waived)</label>
+          <label class="chk"><input type="checkbox" id="c-woman">Woman with salary income only (10% rebate)</label>
+        </details>
+        <div class="res" aria-live="polite">
+          <div style="font-size:14px;font-weight:600">Annual tax payable</div>
+          <div class="big" id="r-tax">Rs 0</div>
+          <div class="kv">
+            <span>Monthly TDS</span><span id="r-month"></span>
+            <span>Taxable income</span><span id="r-taxable"></span>
+            <span>Effective rate</span><span id="r-rate"></span>
+            <span>Take-home (yearly)</span><span id="r-net"></span>
+          </div>
+          <div id="r-slabs" style="margin-top:10px"></div>
+        </div>
+        <p class="fine">Uses FY 2081/82 slabs for resident individuals. An estimate only; confirm with us or the Inland Revenue Department before filing.</p>
+      </div>
+    </aside>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#fff">Pathibhara Management Nepal</b><br>Accounting, tax and management services · Kathmandu</div>
+    <div><a href="#home">Home</a><a href="#vat">VAT Bill Portal</a><a href="#digital">Digital Marketing</a><a href="#about">About us</a><a href="#contact">Contact us</a></div>
+    <div>© <span id="yr"></span> Pathibhara Management Nepal</div>
+  </div>
+</footer>
+
+<dialog id="mpw" aria-labelledby="mpw-title">
+  <div class="dh">
+    <button type="button" id="mpw-x" aria-label="Close">×</button>
+    <h3 id="mpw-title">Delete this entry?</h3>
+    <p>Deleting a ledger entry needs the master password from the system admin.</p>
+  </div>
+  <div class="db">
+    <div class="mpw-entry" id="mpw-entry"></div>
+    <form id="mpw-f" novalidate>
+      <div class="field"><label for="mpw-pass">Master password</label><div class="pw"><input id="mpw-pass" type="password" autocomplete="off"><button type="button" class="pwt" data-pwt="mpw-pass">Show</button></div></div>
+      <div class="err" id="mpw-err" role="alert"></div>
+      <div class="mpw-act"><button type="button" class="btn ghost" id="mpw-no">Cancel</button><button class="btn" type="submit" id="mpw-go">Delete entry</button></div>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="auth" aria-labelledby="auth-title">
+  <div class="dh">
+    <button id="x" aria-label="Close">×</button>
+    <h3 id="auth-title">Welcome</h3>
+    <p id="auth-msg">Sign in or create an account.</p>
+  </div>
+  <div class="db">
+    <form id="f-in" novalidate>
+      <div class="field"><label for="si-user">User name</label><input id="si-user" autocomplete="username" required></div>
+      <div class="field" id="si-pw-f"><label for="si-pass">Password</label><div class="pw"><input id="si-pass" type="password" autocomplete="current-password"><button type="button" class="pwt" data-pwt="si-pass">Show</button></div></div>
+      <div id="si-setup" hidden>
+        <p class="fine" id="si-setup-msg" style="margin:0 0 12px"></p>
+        <div class="field" id="si-full-f" hidden><label for="si-full">Full name</label><input id="si-full" autocomplete="name"></div>
+        <div class="field"><label for="si-mobile">Registered mobile number</label><input id="si-mobile" inputmode="tel" autocomplete="tel" placeholder="98XXXXXXXX"></div>
+        <div class="field"><label for="si-new">New password</label><div class="pw"><input id="si-new" type="password" autocomplete="new-password"><button type="button" class="pwt" data-pwt="si-new">Show</button></div></div>
+        <div class="field"><label for="si-new2">Confirm new password</label><input id="si-new2" type="password" autocomplete="new-password"></div>
+        <p class="pwrule">At least 10 characters, with letters and numbers, not containing the user name.</p>
+      </div>
+      <div class="err" id="si-err" role="alert"></div>
+      <button class="btn" type="submit" id="si-go">Sign in</button>
+      <p class="swap">Not registered? Ask a staff member to add you under Staff registration.</p>
+    </form>
+  </div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'Rs '+Math.round(n).toLocaleString('en-IN');
+/* ---------- Bikram Sambat (BS) dates ---------- */
+/* Days in each BS month, 2075 to 2089 BS. 1 Baisakh 2075 = 14 April 2018. */
+const BS_T=[[31,31,32,31,31,31,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,30],[31,32,31,32,31,30,30,30,29,30,29,31],[31,31,31,32,31,31,30,29,30,29,30,30],[31,31,32,31,31,31,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,30],[31,32,31,32,31,30,30,30,29,30,29,31],[31,31,32,31,31,31,30,29,30,29,30,30],[31,31,32,31,31,31,30,29,30,29,30,30],[31,31,32,31,31,30,30,30,29,30,30,30],[31,32,31,32,30,31,30,30,29,30,30,30],[30,32,31,32,31,30,30,30,29,30,30,30],[31,31,32,31,31,31,30,30,29,30,30,30],[30,31,32,32,30,31,30,30,29,30,30,30],[30,32,31,32,31,30,30,30,29,30,30,30]],BS_Y0=2075,BS_BASE=Date.UTC(2018,3,14);
+const BS_M=['Baisakh','Jestha','Asar','Shrawan','Bhadra','Ashwin','Kartik','Mangsir','Poush','Magh','Falgun','Chaitra'];
+function toBS(t){const dt=t instanceof Date?t:new Date(t??Date.now());let n=Math.round((Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())-BS_BASE)/864e5);if(n<0)return null;for(let i=0;i<BS_T.length;i++)for(let m=0;m<12;m++){if(n<BS_T[i][m])return {y:BS_Y0+i,m:m+1,d:n+1};n-=BS_T[i][m]}return null}
+const p2=n=>String(n).padStart(2,'0');
+const hm=dt=>p2(dt.getHours())+':'+p2(dt.getMinutes());
+function bsDate(t,kind){const dt=new Date(t??Date.now()),b=toBS(dt);
+  if(!b)return dt.toLocaleDateString('en-GB');
+  if(kind==='iso')return `${b.y}-${p2(b.m)}-${p2(b.d)}`;
+  const s=`${b.d} ${BS_M[b.m-1]} ${b.y}`;
+  return kind==='time'?s+', '+hm(dt):kind==='day'?dt.toLocaleDateString('en-GB',{weekday:'long'})+', '+s:s}
+
+$('#yr').textContent=(toBS()||{y:new Date().getFullYear()}).y+' BS';
+
+/* ---------- content ---------- */
+const ic={
+ book:'<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11"/>',
+ tax:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+ pay:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M17 8h4M19 6v4"/>',
+ audit:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11l2 2 3.5-4"/>',
+ reg:'<path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/>',
+ adv:'<path d="M4 19 10 13l4 4 6-8"/><path d="M15 9h5v5"/>',
+ mkt:'<path d="M3 10v4h3l6 4V6L6 10z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
+ social:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.9 7.6-3.8M8.2 13.1l7.6 3.8"/>',
+ seo:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 13l2-3 2 2 2-3"/>',
+ ads:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4M8 13V9l5 2z"/>',
+ web:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+ pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
+ chart:'<path d="M4 20V4M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/>'};
+const svc=[
+ ['book','Bookkeeping','Monthly accounts, bank reconciliation and clean ledgers kept to Nepal Financial Reporting Standards.'],
+ ['tax','Income tax and VAT','Registration, monthly VAT returns, TDS, advance tax and annual income tax returns with the IRD.'],
+ ['pay','Payroll and SSF','Salary sheets, remuneration tax, provident fund and Social Security Fund contributions handled each month.'],
+ ['audit','Audit support','Year-end financial statements and records prepared so your statutory audit goes smoothly.'],
+ ['reg','Company registration','Company, firm and PAN/VAT registration, plus renewals with the OCR and ward office.'],
+ ['adv','Business advisory','Budgets, cash-flow forecasts and tax planning to help you make decisions with real numbers.'],
+ ['mkt','Digital marketing','Social media, Google search, paid ads and websites that bring in new customers.','#digital']];
+const svg=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[i]}</svg>`;
+$('#svc-grid').innerHTML=svc.map(([i,t,d,l])=>`<div class="svc">${svg(i)}<h3>${t}</h3><p>${d}</p>${l?`<p style="margin-top:10px"><a href="${l}" style="font-weight:700">Explore digital marketing</a></p>`:''}</div>`).join('');
+const dms=[
+ ['social','Social media management','Monthly content calendars, designed posts, reels and replies on Facebook, Instagram and TikTok.'],
+ ['ads','Paid advertising','Meta, Google and YouTube ad campaigns targeted by city, age and interest, with a budget you control.'],
+ ['seo','SEO and Google Maps','Show up when people search for what you sell, with an optimised Google Business Profile and website.'],
+ ['web','Website design','Fast, mobile-friendly websites and landing pages in English and Nepali.'],
+ ['pen','Branding and content','Logos, brand colours, photography direction and copy that sounds like you.'],
+ ['chart','Reports you can read','A simple monthly report on reach, enquiries and spend, explained by the same team that keeps your books.']];
+$('#dm-grid').innerHTML=dms.map(([i,t,d])=>`<div class="dm">${svg(i)}<h3>${t}</h3><p>${d}</p></div>`).join('');
+const pks=[
+ ['Starter','For shops and new businesses getting online',['Facebook and Instagram page setup','12 designed posts a month','Google Business Profile setup','Monthly summary report'],0],
+ ['Growth','For businesses ready to win more customers',['Everything in Starter','20 posts and 4 short reels a month','Managed Meta ad campaigns','Basic SEO for your website','Fortnightly check-in call'],1],
+ ['Complete','For brands that want one team for everything',['Everything in Growth','Website design or redesign','Google Search and YouTube ads','Branding and content shoots','Dedicated account manager'],0]];
+$('#pks').innerHTML=pks.map(([n,f,li,h])=>`<div class="pk${h?' hot':''}">${h?'<span class="tag">Most popular</span>':''}<h3>${n}</h3><div class="for">${f}</div><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${h?'':' ghost'}" href="#contact" data-svc="Digital marketing">Ask for a quote</a></div>`).join('');
+document.addEventListener('click',e=>{const c=e.target.closest('[data-calc]');if(c){e.preventDefault();setMini(false);$('#c-income').focus();return}const a=e.target.closest('[data-svc]');if(a){$('#ct-svc').value=a.dataset.svc;$('#ct-svc').dispatchEvent(new Event('input',{bubbles:true}))}});
+const steps=[['Free consultation','We learn about your business and what you need.'],['Clear proposal','A fixed monthly fee, with nothing hidden.'],['We do the work','Books, filings and payroll, done on schedule.'],['You stay informed','Monthly reports and a person you can call.']];
+$('#steps').innerHTML=steps.map(([t,d])=>`<div class="step"><b>${t}</b><p>${d}</p></div>`).join('');
+const vals=[['Accuracy','Every figure checked and reconciled before it is filed.'],['Confidentiality','Your financial records stay private and secure.'],['On time, every time','We track every IRD and SSF deadline for you.'],['Plain advice','No jargon: we explain what the numbers mean.']];
+$('#vals').innerHTML=vals.map(([t,d])=>`<div class="val"><b>${t}</b><p>${d}</p></div>`).join('');
+
+/* ---------- tax calculator ---------- */
+const SLABS={single:[[500000,.01],[200000,.10],[300000,.20],[1000000,.30],[3000000,.36],[Infinity,.39]],
+             couple:[[600000,.01],[200000,.10],[300000,.20],[900000,.30],[3000000,.36],[Infinity,.39]]};
+const num=id=>Math.max(0,parseFloat(($(id).value||'').replace(/[^\d.]/g,''))||0);
+function calc(){
+  const inc=num('#c-income'),st=$('#c-couple').checked?'couple':'single';
+  const ded=Math.min(num('#c-ret'),inc/3,500000)+Math.min(num('#c-life'),40000)+Math.min(num('#c-health'),20000);
+  const taxable=Math.max(0,inc-ded);
+  let left=taxable,tax=0;const rows=[];
+  SLABS[st].forEach(([w,r],i)=>{const a=Math.min(left,w);left-=a;let t=a*r;if(i===0&&$('#c-ssf').checked)t=0;tax+=t;if(a>0)rows.push([r,a,t]);});
+  $('#c-woman').closest('label').style.opacity=st==='single'?1:.5;
+  if(st==='single'&&$('#c-woman').checked)tax*=.9;
+  $('#r-tax').textContent=fmt(tax);
+  $('#r-month').textContent=fmt(tax/12);
+  $('#r-taxable').textContent=fmt(taxable);
+  $('#r-rate').textContent=(inc?tax/inc*100:0).toFixed(2)+'%';
+  $('#r-net').textContent=fmt(inc-tax);
+  $('#r-slabs').innerHTML=rows.map(([r,a,t])=>`<div class="slab"><span>${Math.round(r*100)}%</span><span class="tr"><i style="width:${taxable?a/taxable*100:0}%"></i></span><span>${fmt(t)}</span></div>`).join('');
+}
+const money=['#c-income','#c-ret','#c-life','#c-health'];
+money.forEach(id=>$(id).addEventListener('blur',e=>{const n=num(id);e.target.value=n?n.toLocaleString('en-IN'):'0'}));
+$('#calc').addEventListener('input',calc);$('#calc').addEventListener('change',calc);
+calc();
+
+/* ---------- calculator docked at the bottom of the screen ---------- */
+const box=$('#calc'),wide=matchMedia('(min-width:1080px)');
+const setMini=m=>{box.classList.toggle('mini',m);$('#calc-min').textContent=m?'Open':'Hide';$('#calc-min').setAttribute('aria-expanded',!m)};
+$('#calc-min').addEventListener('click',()=>setMini(!box.classList.contains('mini')));
+setMini(!wide.matches);
+const heroWatch=new IntersectionObserver(([en])=>{if(wide.matches)setMini(!en.isIntersecting);else if(!en.isIntersecting)setMini(true)},{threshold:.25});
+heroWatch.observe($('#home'));
+
+/* ---------- nav ---------- */
+$('#menu').addEventListener('click',()=>{const o=$('#links').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)});
+$('#links').addEventListener('click',e=>{if(e.target.closest('a,button')){$('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}});
+const secs=['home','digital','about','contact'];
+const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(id=>spy.observe(document.getElementById(id)));
+
+/* ---------- staff sign in / sign up ---------- */
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+/* ---- password and session security ---- */
+const b2h=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const rndHex=n=>b2h(crypto.getRandomValues(new Uint8Array(n)));
+const PBK=210000,enc=t=>new TextEncoder().encode(t);
+async function pbkdf(pw,salt,it){const k=await crypto.subtle.importKey('raw',enc(pw),'PBKDF2',false,['deriveBits']);return b2h(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc(salt),iterations:it},k,256))}
+const legacySha=async(salt,pw)=>b2h(await crypto.subtle.digest('SHA-256',enc(salt+'|'+pw)));
+async function mkPw(pw){const salt=rndHex(16);return {alg:'pbkdf2-sha256',it:PBK,salt,hash:await pbkdf(pw,salt,PBK)}}
+const ctEq=(a,b)=>{a=String(a);b=String(b);let r=a.length^b.length;for(let i=0;i<Math.max(a.length,b.length);i++)r|=(a.charCodeAt(i)|0)^(b.charCodeAt(i)|0);return r===0};
+async function ckPw(rec,pw){if(!rec||!rec.hash||!rec.salt)return false;const h=rec.alg?await pbkdf(pw,rec.salt,rec.it||PBK):await legacySha(rec.salt,pw);return ctEq(h,rec.hash)}
+const pwIssue=(pw,name)=>pw.length<10?'Password needs at least 10 characters.':!/[A-Za-z]/.test(pw)||!/\d/.test(pw)?'Password needs both letters and numbers.':name&&pw.toLowerCase().includes(String(name).toLowerCase())?'Password must not contain the user name.':'';
+const genPw=()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';let p;do{p=[...crypto.getRandomValues(new Uint32Array(12))].map(x=>c[x%c.length]).join('')}while(!/\d/.test(p)||!/[A-Za-z]/.test(p));return p};
+/* failed attempts: 5 tries, then a lock of 5, 10, 20 ... up to 60 minutes on this device */
+const LK='pmn-lock';
+const lockLeft=k=>{const L=load(LK,{})[k];return L&&L.until>Date.now()?Math.ceil((L.until-Date.now())/60000):0};
+function lockFail(k,msg){const A=load(LK,{}),L=A[k]||{n:0,until:0};L.n++;let out=msg;
+  if(L.n%5===0){const m=Math.min(60,5*2**(L.n/5-1));L.until=Date.now()+m*60000;out=`${msg} Too many failed attempts: sign-in is locked on this device for ${m} minutes.`}
+  else out=`${msg} ${5-L.n%5} attempt${5-L.n%5>1?'s':''} left before a temporary lock.`;
+  A[k]=L;save(LK,A);return out}
+const lockOk=k=>{const A=load(LK,{});delete A[k];save(LK,A)};
+const lockMsg=m=>`Too many failed attempts. Try again in ${m} minute${m>1?'s':''}.`;
+/* sessions live in this browser tab only and end after inactivity or 8 hours */
+const SS={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const IDLE_S=15*60000,IDLE_C=30*60000,MAX_S=8*3600000,SK='pmn-staff-s',CK='pmn-client-s';
+const alive=(s,idle)=>!!s&&Date.now()-s.last<idle&&Date.now()-s.start<MAX_S;
+const sessGet=(k,idle)=>{const s=SS.get(k);if(alive(s,idle))return s;SS.set(k,null);return null};
+const newSess=o=>{const n=Date.now();return {...o,start:n,last:n}};
+async function editorOk(){const u=await use('user');if(!u||typeof u.canEdit!=='function')return true;try{return (await u.canEdit())!==false}catch(e){return true}}
+const oldStaff=load('pmn-staff',null);save('pmn-staff',null);
+let staff=sessGet(SK,IDLE_S),mode='staff',next=null,smode='in',siBusy=false;
+let stf=load('pmn-staffusers',[]);
+if(!stf.length&&oldStaff){stf=[{full:oldStaff.full||oldStaff.name,user:oldStaff.name,mobile:oldStaff.mobile,at:Date.now()}];save('pmn-staffusers',stf)}
+/* one-time reset (21 Dec 2026): all earlier staff accounts are erased and replaced by this one account; the password is stored only as a salted PBKDF2 hash */
+if(!load('pmn-staff-reset-1',false)){
+  stf=[{full:'Dinesh Panjiyar',user:'Dinesh',mobile:'9807411240',at:Date.now(),alg:'pbkdf2-sha256',it:210000,salt:'633410a199774a162c6735d1991d9c24',hash:'12b8a83ab8c7a9350f53328e5db6d1d949293bfc1490bf46617348634e4d11fd',pwAt:Date.now()}];
+  save('pmn-staffusers',stf);save('pmn-staff-reset-1',true);staff=null;SS.set(SK,null);{const A=load(LK,{});delete A.staff;save(LK,A)}
+}
+const normM=v=>String(v).replace(/[\s-]/g,'').replace(/^\+?977/,'');
+const dlg=$('#auth');
+const mobOk=v=>/^9[678]\d{8}$/.test(v.replace(/[\s-]/g,'').replace(/^\+?977/,''));
+function setMode(m,msg){
+  smode=m;$('#si-setup').hidden=m==='in';$('#si-pw-f').hidden=m!=='in';$('#si-full-f').hidden=m!=='first';
+  $('#si-setup-msg').textContent=msg||'';$('#si-go').textContent=m==='in'?'Sign in':m==='first'?'Create account and sign in':'Set password and sign in';
+}
+function tab(){
+  $('#auth-title').textContent='Staff sign in';
+  setTimeout(()=>$('#si-user').focus(),30);
+}
+function openAuth(m,msg,go){
+  mode=m;next=go||null;
+  $('#auth-msg').textContent=msg||'Staff only. Sign in to open the staff page.';
+  $('#si-err').textContent='';$('#f-in').reset();
+  stf.length?setMode('in'):setMode('first','No staff account exists on this device yet. Create the first staff account.');
+  tab('in');if(!dlg.open)dlg.showModal();
+}
+function render(){
+  $('#who').hidden=!staff;
+  $('#nav-auth').textContent=staff?'Sign out':'Sign in';
+}
+function route(){
+  const h=location.hash;
+  if(h==='#staff'&&staff){document.body.classList.add('staff-on');document.querySelectorAll('.links a.on').forEach(a=>a.classList.remove('on'));renderStaff();startVat();startClients();scrollTo(0,0);return}
+  const was=document.body.classList.contains('staff-on');
+  document.body.classList.remove('staff-on');
+  if(h==='#staff'){openAuth('staff');return}
+  const el=h&&document.getElementById(h.slice(1));
+  if(was&&el)setTimeout(()=>el.scrollIntoView(),0);
+}
+function login(f){
+  staff=newSess({name:f.user,full:f.full,mobile:f.mobile});SS.set(SK,staff);
+  render();dlg.close();$('#f-in').reset();
+  location.hash==='#staff'?route():location.hash='staff';
+}
+function staffOut(msg){
+  const on=location.hash==='#staff';staff=null;SS.set(SK,null);render();
+  if(on){location.hash='home';if(msg)setTimeout(()=>openAuth('staff',msg),50)}
+}
+$('#nav-auth').addEventListener('click',()=>{
+  if(staff)staffOut();
+  else openAuth('staff');
+});
+addEventListener('hashchange',route);
+$('#x').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{['#si-pass','#si-new','#si-new2'].forEach(i=>$(i).value='')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pwt]');if(!b)return;const i=document.getElementById(b.dataset.pwt);const show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'Hide':'Show';b.setAttribute('aria-pressed',show)});
+$('#f-in').addEventListener('submit',async e=>{
+  e.preventDefault();if(siBusy)return;
+  const er=$('#si-err'),bad=t=>{er.textContent=t},u=$('#si-user').value.trim(),go=$('#si-go'),txt=go.textContent;
+  const left=lockLeft('staff');if(left)return bad(lockMsg(left));
+  if(u.length<3)return bad('Enter your user name (at least 3 characters).');
+  siBusy=true;go.disabled=true;go.textContent='Checking…';er.textContent='';
+  try{
+    if(!await editorOk())return bad('The staff page needs Editor access to this site on claude.ai. Ask the site owner to add you as an editor.');
+    const f=stf.find(x=>x.user.toLowerCase()===u.toLowerCase());
+    if(smode==='in'){
+      const pw=$('#si-pass').value;if(!pw)return bad('Enter your password.');
+      if(f&&!f.hash){$('#si-pass').value='';setMode('setup','This account has no password yet. Confirm your registered mobile number and choose a password.');setTimeout(()=>$('#si-mobile').focus(),30);return}
+      if(!f||!await ckPw(f,pw)){$('#si-pass').value='';return bad(lockFail('staff','User name or password is not correct.'))}
+      lockOk('staff');return login(f);
+    }
+    const m=$('#si-mobile').value.trim(),p1=$('#si-new').value,p2=$('#si-new2').value;
+    if(!mobOk(m))return bad('Enter a 10-digit Nepali mobile number, e.g. 98XXXXXXXX.');
+    const iss=pwIssue(p1,u);if(iss)return bad(iss);
+    if(p1!==p2)return bad('The two passwords do not match.');
+    if(smode==='setup'){
+      if(!f||f.hash||normM(f.mobile)!==normM(m))return bad(lockFail('staff','User name and mobile number do not match an account that is waiting for a password.'));
+      Object.assign(f,await mkPw(p1),{pwAt:Date.now()});save('pmn-staffusers',stf);lockOk('staff');return login(f);
+    }
+    if(stf.length){setMode('in');return bad('A staff account already exists on this device. Sign in with your user name and password.')}
+    const n={full:$('#si-full').value.trim()||u,user:u,mobile:m,at:Date.now(),...await mkPw(p1),pwAt:Date.now()};
+    stf=[n];save('pmn-staffusers',stf);lockOk('staff');login(n);
+  }finally{siBusy=false;go.disabled=false;if(go.textContent==='Checking…')go.textContent=txt}
+});
+let stfEdit=null;
+function renderStf(){
+  $('#n-stf').textContent=stf.length;
+  $('#sr-list').innerHTML=stf.length?`<div class="scroll"><table><thead><tr><th>Full name</th><th>User name</th><th>Mobile</th><th>Registered</th><th></th></tr></thead><tbody>${stf.map((x,i)=>i===stfEdit?`<tr><td><input id="se-full" value="${esc(x.full||'')}" aria-label="Full name" autocomplete="off" style="min-width:150px"></td><td>${esc(x.user)}</td><td><input id="se-mobile" value="${esc(x.mobile||'')}" aria-label="Mobile number" inputmode="tel" placeholder="98XXXXXXXX" autocomplete="off" style="min-width:140px"></td><td>${esc(bsDate(x.at))}</td><td style="white-space:nowrap"><button type="button" class="lnk" data-ss="${i}">Save</button> <button type="button" class="lnk" data-sc="1">Cancel</button></td></tr>`:`<tr><td><b>${esc(x.full)}</b></td><td>${esc(x.user)}</td><td>${esc(x.mobile)}</td><td>${esc(bsDate(x.at))}</td><td style="white-space:nowrap">${x.hash?'':'<span class="pill">No password yet</span> '}<button type="button" class="lnk" data-se="${i}">Edit</button> <button type="button" class="lnk" data-sp="${i}">New password</button> ${staff&&x.user===staff.name?'<span class="pill">You</span>':`<button type="button" class="del" data-sx="${i}">Remove</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No staff registered yet.</p>';
+}
+$('#sr-pass').value=genPw();
+$('#sr-gen').addEventListener('click',()=>{$('#sr-pass').value=genPw()});
+$('#sr-form').addEventListener('submit',async e=>{
+  e.preventDefault();const n=$('#sr-name').value.trim(),u=$('#sr-user').value.trim(),m=$('#sr-mobile').value.trim(),pw=$('#sr-pass').value.trim(),er=$('#sr-err');
+  $('#sr-note').classList.remove('show');
+  if(!n)return er.textContent='Enter the full name.';
+  if(u.length<3)return er.textContent='User name needs at least 3 characters.';
+  if(!mobOk(m))return er.textContent='Enter a 10-digit Nepali mobile number, e.g. 98XXXXXXXX.';
+  if(stf.some(x=>x.user.toLowerCase()===u.toLowerCase()))return er.textContent='That user name is already taken.';
+  const iss=pwIssue(pw,u);if(iss)return er.textContent=iss;
+  er.textContent='';stf.push({full:n,user:u,mobile:m,at:Date.now(),...await mkPw(pw),pwAt:Date.now()});save('pmn-staffusers',stf);
+  ['#sr-name','#sr-user','#sr-mobile'].forEach(i=>$(i).value='');$('#sr-pass').value=genPw();renderStf();
+  $('#sr-note').innerHTML=`Registered ${esc(n)}. Give them these sign-in details: user name <b>${esc(u)}</b> · password <b>${esc(pw)}</b>. The password is not shown again.`;$('#sr-note').classList.add('show');
+});
+$('#sr-list').addEventListener('click',async e=>{
+  const ed=e.target.dataset.se,sv=e.target.dataset.ss,er=$('#sr-err');
+  if(ed!=null){stfEdit=+ed;er.textContent='';$('#sr-note').classList.remove('show');renderStf();$('#se-mobile').focus();return}
+  if(e.target.dataset.sc){stfEdit=null;er.textContent='';renderStf();return}
+  if(sv!=null){const x=stf[sv];if(!x)return;const n=$('#se-full').value.trim(),m=$('#se-mobile').value.trim();
+    if(!n)return er.textContent='Enter the full name.';
+    if(!mobOk(m))return er.textContent='Enter a 10-digit Nepali mobile number, e.g. 98XXXXXXXX.';
+    if(stf.some((y,j)=>j!=sv&&normM(y.mobile)===normM(m)))return er.textContent='Another staff member already has that mobile number.';
+    x.full=n;x.mobile=normM(m);x.editAt=Date.now();save('pmn-staffusers',stf);
+    if(staff&&staff.name===x.user){staff.full=n;staff.mobile=x.mobile;SS.set(SK,staff);$('#st-hi').textContent=`Welcome, ${n}`}
+    stfEdit=null;er.textContent='';renderStf();
+    $('#sr-note').innerHTML=`Updated ${esc(n)}: mobile number is now <b>${esc(x.mobile)}</b>.`;$('#sr-note').classList.add('show');return}
+  const p=e.target.dataset.sp;
+  if(p!=null){const x=stf[p];if(!x)return;const pw=genPw();Object.assign(x,await mkPw(pw),{pwAt:Date.now()});save('pmn-staffusers',stf);renderStf();
+    $('#sr-note').innerHTML=`New password for ${esc(x.full||x.user)}: user name <b>${esc(x.user)}</b> · password <b>${esc(pw)}</b>. The old password no longer works. It is not shown again.`;$('#sr-note').classList.add('show');return}
+  const i=e.target.dataset.sx;if(i==null)return;stf.splice(i,1);stfEdit=null;save('pmn-staffusers',stf);renderStf()});
+$('#sr-list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('#se-full,#se-mobile')){e.preventDefault();$('#sr-list [data-ss]').click()}if(e.key==='Escape'&&stfEdit!=null){stfEdit=null;renderStf()}});
+
+/* ---------- staff page ---------- */
+let recs=load('pmn-records',[]),enqs=load('pmn-enq',[]);
+const dl=[['VAT return and payment','Within 25 days of month end'],['TDS deposit and return','Within 25 days of month end'],['SSF contributions','Within 15 days of month end'],['Advance income tax','Poush, Chaitra and Asar end'],['Annual income tax return','Within 3 months of year end']];
+$('#dl').innerHTML=dl.map(([a,b])=>`<li>${a}<span>${b}</span></li>`).join('');
+const stats=['New','In progress','Filed'];
+function renderStaff(){
+  try{renderCci()}catch(e){}
+  if(!staff)return;
+  renderStf();
+  $('#st-hi').textContent=`Welcome, ${staff.full||staff.name}`;
+  $('#st-date').textContent='Staff dashboard · '+bsDate(Date.now(),'day')+' BS';
+  $('#k-rec').textContent=recs.length;$('#k-open').textContent=recs.filter(r=>r.status!=='Filed').length;$('#k-enq').textContent=enqs.length;$('#n-rec').textContent=recs.length;$('#n-enq').textContent=enqs.length;
+  $('#ov-rec').innerHTML=recs.length?recs.slice(-5).reverse().map(r=>`<div class="mini-row"><b>${esc(r.name)}</b><span>${esc(r.svc)} · ${esc(r.status)}</span></div>`).join(''):'<p class="empty">No customer records yet.</p>';
+  $('#ov-enq').innerHTML=enqs.length?enqs.slice(-4).reverse().map(x=>`<div class="mini-row"><b>${esc(x.name)}</b><span>${esc(x.svc)} · ${esc(x.at?bsDate(x.at,'time'):x.when)}</span></div>`).join(''):'<p class="empty">No enquiries yet.</p>';
+  const q=$('#cr-find').value.trim().toLowerCase();
+  const list=recs.map((r,i)=>[r,i]).filter(([r])=>!q||[r.name,r.pan,r.mobile].join(' ').toLowerCase().includes(q));
+  $('#rec-list').innerHTML=!recs.length?'<p class="empty">No customer records yet. Add your first customer above.</p>':!list.length?'<p class="empty">No records match your search.</p>':
+   `<table class="stack"><thead><tr><th>Customer</th><th>PAN</th><th>Mobile</th><th>Service</th><th>Status</th><th></th></tr></thead><tbody>${list.map(([r,i])=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.pan)}</td><td>${esc(r.mobile)}</td><td>${esc(r.svc)}</td><td><select data-st="${i}" aria-label="Status">${stats.map(x=>`<option${x===r.status?' selected':''}>${x}</option>`).join('')}</select></td><td><button class="del" data-del="${i}">Delete</button></td></tr>`).join('')}</tbody></table>`;
+  $('#enq-list').innerHTML=!enqs.length?'<p class="empty">No enquiries yet. Messages sent from the Contact us form will appear here.</p>':
+   enqs.slice().reverse().map(x=>`<div class="enq"><b>${esc(x.name)} · ${esc(x.svc)}</b><small>${esc(x.email)}${x.phone?' · '+esc(x.phone):''} · ${esc(x.at?bsDate(x.at,'time'):x.when)}</small>${x.msg?`<p>${esc(x.msg)}</p>`:''}</div>`).join('');
+}
+$('#rec-form').addEventListener('submit',e=>{
+  e.preventDefault();const n=$('#cr-name').value.trim(),p=$('#cr-pan').value.trim(),m=$('#cr-mobile').value.trim();
+  if(!n)return $('#cr-err').textContent='Enter the customer or business name.';
+  if(p&&!/^\d{9}$/.test(p))return $('#cr-err').textContent='PAN should be 9 digits.';
+  if(m&&!mobOk(m))return $('#cr-err').textContent='Enter a 10-digit Nepali mobile number.';
+  $('#cr-err').textContent='';
+  recs.push({name:n,pan:p,mobile:m,svc:$('#cr-svc').value,status:$('#cr-status').value});save('pmn-records',recs);
+  ['#cr-name','#cr-pan','#cr-mobile'].forEach(i=>$(i).value='');renderStaff();$('#cr-name').focus();
+});
+$('#cr-find').addEventListener('input',renderStaff);
+$('#rec-list').addEventListener('change',e=>{const i=e.target.dataset.st;if(i!=null){recs[i].status=e.target.value;save('pmn-records',recs);renderStaff()}});
+$('#rec-list').addEventListener('click',e=>{const i=e.target.dataset.del;if(i!=null){recs.splice(i,1);save('pmn-records',recs);renderStaff()}});
+let pane='overview';
+/* ---------- Current Client Info: customer records + VAT portal accounts ---------- */
+function cciRows(){
+  const m=new Map(),key=(pan,name)=>/^\d{9}$/.test(pan||'')?'p'+pan:'n'+String(name||'').trim().toLowerCase();
+  const get=(pan,name)=>{const k=key(pan,name);if(!m.has(k))m.set(k,{name:'',pan:'',mobile:'',svcs:new Set(),open:0,filed:0,uid:'',src:new Set()});return m.get(k)};
+  recs.forEach(r=>{const c=get(r.pan,r.name);c.name=c.name||r.name;c.pan=c.pan||r.pan||'';c.mobile=c.mobile||r.mobile||'';if(r.svc)c.svcs.add(r.svc);r.status==='Filed'?c.filed++:c.open++;c.src.add('Customer records')});
+  (typeof clients!=='undefined'?clients:[]).forEach(x=>{const c=get(x.pan,x.firm);c.name=c.name||x.firm;c.pan=c.pan||x.pan||'';c.mobile=c.mobile||x.mobile||'';c.uid=x.id;c.src.add('VAT portal')});
+  return [...m.values()].sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+}
+const cciStatus=c=>c.open?`${c.open} in progress`:c.filed?'All filed':'—';
+function renderCci(){
+  const all=cciRows(),q=$('#cci-find').value.trim().toLowerCase();
+  $('#n-cci').textContent=all.length;$('#cci-k-all').textContent=all.length;
+  $('#cci-k-open').textContent=all.filter(c=>c.open).length;$('#cci-k-vat').textContent=all.filter(c=>c.uid).length;
+  const L=all.filter(c=>!q||[c.name,c.pan,c.mobile,c.uid].join(' ').toLowerCase().includes(q));
+  $('#cci-list').innerHTML=!all.length?'<p class="empty">No clients yet. Add them under Customer records or Client registration.</p>':!L.length?'<p class="empty">No clients match your search.</p>':
+    `<div class="scroll"><table><thead><tr><th>Client</th><th>PAN</th><th>Mobile</th><th>Services</th><th>Jobs</th><th>VAT portal user ID</th><th>Source</th></tr></thead><tbody>${L.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.pan||'—')}</td><td>${esc(c.mobile||'—')}</td><td>${esc([...c.svcs].join(', ')||'—')}</td><td style="white-space:nowrap">${c.open?`<span class="pill">${esc(cciStatus(c))}</span>`:esc(cciStatus(c))}</td><td>${esc(c.uid||'—')}</td><td>${esc([...c.src].join(' + '))}</td></tr>`).join('')}</tbody></table></div>`;
+}
+$('#cci-find').addEventListener('input',renderCci);
+$('#cci-xl').addEventListener('click',()=>{
+  const all=cciRows(),note=t=>{$('#cci-xln').textContent=t};
+  if(!all.length)return note('There are no clients to export yet.');
+  const rows=[['Pathibhara Management Nepal'],['Current Client Info (exported '+today()+' BS)'],[],['Client','PAN','Mobile','Services','Jobs','VAT portal user ID','Source'],...all.map(c=>[c.name,c.pan,c.mobile,[...c.svcs].join(', '),cciStatus(c),c.uid,[...c.src].join(' + ')])];
+  saveBook([['Current clients',rows]],`Current Client Info ${today()}`,note);
+});
+function showPane(p){pane=p;$('#side-firms').classList.toggle('on',p==='firm');document.querySelectorAll('[data-p]').forEach(d=>d.hidden=d.dataset.p!==p);document.querySelectorAll('.side [data-pane]').forEach(b=>{b.classList.toggle('on',b.dataset.pane===p);b.setAttribute('aria-current',b.dataset.pane===p?'page':'false')})}
+document.querySelectorAll('[data-pane],[data-go]').forEach(b=>b.addEventListener('click',()=>{showPane(b.dataset.pane||b.dataset.go);if(innerWidth<860)$('.st-main').scrollIntoView()}));
+$('#side-out').addEventListener('click',()=>$('#nav-auth').click());
+
+
+/* ---------- capabilities ---------- */
+const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+const num2=v=>{const n=parseFloat(String(v).replace(/[^\d.]/g,''));return isFinite(n)?n:0};
+const r2=n=>Math.round(n*100)/100;
+const fmt2=n=>'Rs '+r2(n).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2});
+const nf=n=>r2(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+const sumBills=b=>b.reduce((a,x)=>{const amt=num2(x.amt),v=amt*num2(x.rate)/100;a.amt+=amt;a.vat+=v;a.tot+=amt+v;return a},{amt:0,vat:0,tot:0});
+
+/* ---------- VAT bill portal (customer side) ---------- */
+const blank=()=>({no:'',date:'',party:'',ppan:'',amt:'',rate:'13'});
+let vd=load('pmn-vat-draft',null);if(!vd||!vd.sales)vd={sales:[blank()],purchase:[blank()]};
+let vt='sales',vfiles=[];
+const saveDraft=()=>save('pmn-vat-draft',vd);
+const live=b=>b.filter(x=>num2(x.amt)>0||x.no.trim());
+function vRows(){
+  $('#v-party-h').textContent=vt==='sales'?'Buyer name':'Supplier name';
+  $('#v-ppan-h').textContent=vt==='sales'?'Buyer PAN':'Supplier PAN';
+  document.querySelectorAll('[data-vt]').forEach(b=>{b.classList.toggle('on',b.dataset.vt===vt);b.setAttribute('aria-selected',b.dataset.vt===vt)});
+  const f=(i,k,ph,extra='')=>`<input data-i="${i}" data-k="${k}" value="${esc(vd[vt][i][k])}" placeholder="${ph}" aria-label="${ph}" ${extra}>`;
+  const src=x=>{if(!x.src)return '<span class="ai man">Manual</span>';const c=vfiles.find(c=>c.id===x.src);return `<span class="ai" title="${c?esc(c.file.name):'Read from a bill photo'}">AI${c?' · photo '+c.n:''}</span>`};
+  $('#v-rows').innerHTML=vd[vt].map((x,i)=>`<tr><td>${src(x)}</td><td>${f(i,'no','Bill no.')}</td><td>${f(i,'date',bsDate(Date.now(),'iso'))}</td><td>${f(i,'party','Name')}</td><td>${f(i,'ppan','9 digits','inputmode="numeric" maxlength="9"')}</td><td>${f(i,'amt','0','inputmode="decimal" style="text-align:right"')}</td><td style="width:84px">${f(i,'rate','13','inputmode="decimal" style="text-align:right"')}</td><td class="num" data-v="${i}"></td><td class="num" data-t="${i}"></td><td><button type="button" class="rm" data-rm="${i}" aria-label="Remove bill">×</button></td></tr>`).join('');
+  vCalc();
+}
+function vCalc(){
+  vd[vt].forEach((x,i)=>{const a=num2(x.amt),v=a*num2(x.rate)/100;const c=document.querySelector(`[data-v="${i}"]`),t=document.querySelector(`[data-t="${i}"]`);if(c){c.textContent=a?nf(v):'';t.textContent=a?nf(a+v):''}});
+  const T=sumBills(vd[vt]);$('#vt-amt').textContent=nf(T.amt);$('#vt-vat').textContent=nf(T.vat);$('#vt-tot').textContent=nf(T.tot);
+  const S=sumBills(vd.sales),P=sumBills(vd.purchase),net=S.vat-P.vat;
+  $('#vc-sales').textContent=live(vd.sales).length;$('#vc-purchase').textContent=live(vd.purchase).length;
+  $('#s-st').textContent=fmt2(S.amt);$('#s-sv').textContent=fmt2(S.vat);$('#s-pt').textContent=fmt2(P.amt);$('#s-pv').textContent=fmt2(P.vat);
+  $('#s-nl').textContent=net>=0?'VAT payable':'VAT credit carried forward';$('#s-net').textContent=fmt2(Math.abs(net));
+}
+let dT=0;
+$('#v-rows').addEventListener('input',e=>{const el=e.target;if(el.dataset.k==null)return;vd[vt][el.dataset.i][el.dataset.k]=el.value;vCalc();clearTimeout(dT);dT=setTimeout(saveDraft,400)});
+$('#v-rows').addEventListener('click',e=>{const i=e.target.dataset.rm;if(i==null)return;vd[vt].splice(i,1);if(!vd[vt].length)vd[vt].push(blank());saveDraft();vRows()});
+$('#v-add').addEventListener('click',()=>{vd[vt].push(blank());saveDraft();vRows();const r=$('#v-rows').lastElementChild;r&&r.querySelector('input').focus()});
+document.querySelectorAll('[data-vt]').forEach(b=>b.addEventListener('click',()=>{vt=b.dataset.vt;vRows()}));
+/* bill photos: each photo is read by Claude and its bill is added to the table (from the demo portal) */
+let phSeq=0,phRun=false;
+const vUp=()=>$('#v-up-p').checked?'purchase':'sales';
+async function phShrink(file){
+  try{const bm=await createImageBitmap(file);const k=Math.min(1,1800/Math.max(bm.width,bm.height));
+    if(k===1&&file.size<4e6&&/jpe?g|png|webp/.test(file.type))return file;
+    const cv=document.createElement('canvas');cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);
+    return await new Promise(r=>cv.toBlob(b=>r(b||file),'image/jpeg',.9))}catch(e){return file}
+}
+const phPrompt=()=>`You are an experienced accountant in Nepal. Read the attached photo of a VAT bill (tax invoice) very carefully, including small print, handwriting, stamps, and Nepali (Devanagari) text and digits. Today is ${bsDate(Date.now(),'iso')} BS.
+Return only JSON with exactly these keys:
+{"is_bill":true,"bill_no":"","date_bs":"YYYY-MM-DD","date_ad":"YYYY-MM-DD","seller_name":"","seller_pan":"","buyer_name":"","buyer_pan":"","items":[{"description":"","qty":0,"rate":0,"amount":0}],"taxable_amount":0,"vat_rate":13,"vat_amount":0,"total":0,"confidence":"high","notes":""}
+Rules:
+- is_bill is false if the image is not a bill, invoice or receipt.
+- seller is the business that issued the bill (name and PAN printed at the top); buyer is the customer ("Buyer's name", "Name", "Purchaser's PAN").
+- PAN / VAT numbers have 9 digits; write them with Latin digits and no spaces. Convert all Nepali digits to Latin digits.
+- Write names in English letters as printed; transliterate Nepali names.
+- taxable_amount is the amount before VAT, after any discount. Put non-taxable or exempt amounts in notes, not in taxable_amount.
+- vat_rate is a percentage (usually 13). total is the grand total including VAT.
+- Dates on Nepali bills are usually in Bikram Sambat (year 2070 to 2090): put them in date_bs. Put Gregorian dates (year 2000 to 2040) in date_ad. Leave a date "" if it is not on the bill.
+- Amounts are plain numbers without commas. Use "" or 0 for anything you cannot read; never guess.
+- confidence is high, medium or low for how sure you are of the key figures. notes: one or two short sentences about anything unclear, otherwise "".`;
+function phDate(v){
+  const pick=s=>{const m=/(\d{4})\D(\d{1,2})\D(\d{1,2})/.exec(String(s||''));return m?[+m[1],+m[2],+m[3]]:null};
+  const b=pick(v.date_bs);if(b&&b[0]>2060){const iso=`${b[0]}-${p2(b[1])}-${p2(b[2])}`;if(bsOk(iso))return iso}
+  const a=pick(v.date_ad)||(b&&b[0]<2060?b:null);if(a){const r=bsDate(new Date(a[0],a[1]-1,a[2]),'iso');if(bsOk(r))return r}
+  return '';
+}
+function phNorm(v){
+  const s=x=>String(x??'').trim().slice(0,120),pan=x=>s(x).replace(/\D/g,''),w=[];
+  let amt=num2(v.taxable_amount),vat=num2(v.vat_amount),tot=num2(v.total),rate=num2(v.vat_rate);
+  if(!rate)rate=amt&&vat?Math.round(vat/amt*100):13;
+  if(!amt&&tot)amt=r2(tot/(1+rate/100));
+  const vatRead=vat;if(!vat)vat=r2(amt*rate/100);
+  const items=Array.isArray(v.items)?v.items.slice(0,60).map(i=>({d:s(i&&i.description),q:num2(i&&i.qty),r:num2(i&&i.rate),a:num2(i&&i.amount)})).filter(i=>i.d||i.a):[];
+  const x={no:s(v.bill_no),date:phDate(v),sn:s(v.seller_name),sp:pan(v.seller_pan),bn:s(v.buyer_name),bp:pan(v.buyer_pan),amt:r2(amt),vat:r2(vat),tot:r2(tot||amt+vat),rate,items,notes:s(v.notes),warn:w};
+  if(!x.no)w.push('Bill number not found; enter it by hand.');
+  if(!x.date)w.push('Bill date not found or not a valid BS date; enter it by hand.');
+  if(!(x.amt>0))w.push('Taxable amount not found.');
+  [['Seller',x.sp],['Buyer',x.bp]].forEach(([k,p])=>{if(p&&p.length!==9)w.push(`${k} PAN "${p}" is not 9 digits.`)});
+  if(tot&&Math.abs(amt+vat-tot)>1)w.push(`Taxable plus VAT (${nf(amt+vat)}) does not match the bill total (${nf(tot)}).`);
+  if(vatRead&&Math.abs(r2(amt*rate/100)-vatRead)>1)w.push(`VAT on the bill (${nf(vatRead)}) differs from ${rate}% of the taxable amount (${nf(amt*rate/100)}).`);
+  if(rate!==13&&rate!==0)w.push(`VAT rate read as ${rate}%, not the standard 13%.`);
+  if(items.length){const si=r2(items.reduce((a,i)=>a+i.a,0));if(si&&Math.abs(si-amt)>1&&Math.abs(si-(amt+vat))>1)w.push(`Line items add up to ${nf(si)}, which differs from the taxable amount.`)}
+  if(/low|medium/i.test(s(v.confidence)))w.push(`Claude's confidence is ${s(v.confidence).toLowerCase()}; compare the figures with the photo.`);
+  return x;
+}
+/* sort into sales or purchase from the firm's own PAN, then check the bill against the firm */
+function phSort(c){
+  const x=c.data,fp=$('#v-pan').value.trim();c.moved='';
+  if(!/^\d{9}$/.test(fp)||c.manual)return;
+  if(x.sp===fp&&x.bp!==fp&&c.type!=='sales'){c.type='sales';c.moved='Sorted as a sales bill: your PAN is the seller on this bill.'}
+  else if(x.bp===fp&&x.sp!==fp&&c.type!=='purchase'){c.type='purchase';c.moved='Sorted as a purchase bill: your PAN is the buyer on this bill.'}
+}
+function phCheck(c){
+  const x=c.data,S=c.type==='sales',own=S?x.sp:x.bp,party=S?x.bp:x.sp,fp=$('#v-pan').value.trim(),e=[];
+  if(fp&&own&&own!==fp)e.push(`The ${S?'seller':'buyer'} PAN on this bill (${own}) is not your firm's PAN (${fp}). Check that it is a ${S?'sales':'purchase'} bill.`);
+  if(S&&!party)e.push('Buyer PAN not on the bill (fine for small sales to unregistered buyers).');
+  if(!S&&!party)e.push('Supplier PAN not found; input VAT can only be claimed on bills with the supplier PAN.');
+  const dup=vfiles.find(o=>o!==c&&o.status==='done'&&o.data&&x.no&&o.data.no===x.no&&o.data.sp===x.sp);
+  if(dup)e.push(`Possible duplicate of photo ${dup.n} (same bill number and seller).`);
+  const typed=[...vd.sales,...vd.purchase].find(r=>!r.src&&x.no&&String(r.no).trim()===x.no);
+  if(typed)e.push(`Bill number ${x.no} is also typed in by hand in the table; remove one of them if it is the same bill.`);
+  c.extra=e;
+}
+function phPlace(c){
+  ['sales','purchase'].forEach(t=>{vd[t]=vd[t].filter(r=>r.src!==c.id&&(r.src||live([r]).length))});
+  const x=c.data,t=c.type,S=t==='sales';
+  vd[t].push({no:x.no,date:x.date,party:S?x.bn:x.sn,ppan:S?x.bp:x.sp,amt:x.amt?String(x.amt):'',rate:String(x.rate),src:c.id});
+  ['sales','purchase'].forEach(u=>{if(!vd[u].length)vd[u].push(blank())});
+  vt=t;saveDraft();
+}
+async function phRead(c){
+  const sm=await use('sample');
+  if(!sm){c.status='fail';c.err='bill reading works when this page is opened on claude.ai';return}
+  try{const l=sm.limits&&await sm.limits();if(l&&l.images===false){c.status='fail';c.err='image reading is not available for your account';return}}catch(e){}
+  const img=await phShrink(c.file);
+  const v=await sm.json(phPrompt(),{images:[img],modelTier:'complex'});
+  if(!vfiles.includes(c))return;
+  if(!v||typeof v!=='object'||v.is_bill===false){c.status='notbill';c.data=null;return}
+  c.data=phNorm(v);c.status='done';phSort(c);phCheck(c);phPlace(c);
+}
+async function phPump(){
+  if(phRun||!$('#v-autoread').checked)return;const c=vfiles.find(x=>x.status==='wait');if(!c)return;
+  phRun=true;c.status='busy';vThumbs();
+  try{await phRead(c)}catch(e){c.status='fail';c.err=e&&e.code==='rate_limited'?'too many bills at once; wait a minute and read it again':e&&e.code==='not_granted'?'reading bills with Claude was not allowed':'the photo could not be read clearly'}
+  phRun=false;vThumbs();vRows();phPump();
+}
+function vThumbs(){
+  $('#v-thumbs').innerHTML=vfiles.map(c=>{
+    const x=c.data,st=c.status||'idle';
+    const lab=st==='wait'?'Waiting to be read':st==='busy'?'Reading the bill…':st==='done'?`Added to ${c.type} bills`:st==='notbill'?'This does not look like a VAT bill':st==='fail'?'Could not read: '+c.err:'Not read yet (attached to your submission)';
+    const cls=st==='busy'?'busy':st==='done'?'ok':st==='fail'||st==='notbill'?'bad':'';
+    const kv=x?`<div class="dkv">${[['Bill no.',x.no],['Date (BS)',x.date],['Seller',x.sn],['Seller PAN',x.sp],['Buyer',x.bn],['Buyer PAN',x.bp],['Taxable (Rs)',nf(x.amt)],[`VAT ${x.rate}% (Rs)`,nf(x.vat)],['Total (Rs)',nf(x.tot)]].map(([k,v])=>`<div><span>${k}</span>${esc(v||'—')}</div>`).join('')}</div>`:'';
+    const items=x&&x.items.length?`<details><summary>Line items read from the bill (${x.items.length})</summary><div class="scroll"><table><thead><tr><th>Description</th><th style="text-align:right">Qty</th><th style="text-align:right">Rate</th><th style="text-align:right">Amount</th></tr></thead><tbody>${x.items.map(i=>`<tr><td>${esc(i.d)}</td><td class="num">${i.q?nf(i.q):''}</td><td class="num">${i.r?nf(i.r):''}</td><td class="num">${i.a?nf(i.a):''}</td></tr>`).join('')}</tbody></table></div></details>`:'';
+    const W=x?[...x.warn,...(c.extra||[])]:[];
+    const warn=x?(W.length?`<ul class="dwarn">${W.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:'<p class="dok">All checks passed: amounts, VAT and PAN look consistent.</p>'):'';
+    const moved=x&&c.moved?`<p class="dok" style="color:var(--blue)">${esc(c.moved)}</p>`:'';
+    const note=x&&x.notes?`<p class="fine" style="margin-top:8px">Note from Claude: ${esc(x.notes)}</p>`:'';
+    const again=st==='fail'||st==='notbill'||st==='idle'?`<button type="button" class="dbtn" data-fread="${c.id}">${st==='idle'?'Read this bill':'Read again'}</button>`:'';
+    return `<div class="dcard"><img src="${c.url}" alt="Bill photo ${c.n}"><div><div class="top"><b>Photo ${c.n} · <span style="font-weight:500">${esc(c.file.name)}</span></b><span class="dst ${cls}">${esc(lab)}</span></div><div class="top" style="margin-top:8px;justify-content:flex-start"><select data-fs="${c.id}" aria-label="Bill type"${st==='busy'?' disabled':''}><option value="sales"${c.type==='sales'?' selected':''}>Sales bill</option><option value="purchase"${c.type==='purchase'?' selected':''}>Purchase bill</option></select>${again}<button type="button" class="dbtn" data-fr="${c.id}">Remove</button></div>${moved}${kv}${items}${warn}${note}</div></div>`;
+  }).join('');
+}
+function addFiles(list){
+  for(const file of list){if(!/^image\//.test(file.type))continue;if(file.size>32*1024*1024){vMsg(`${file.name} is larger than 32 MB.`,'bad');continue}
+    vfiles.push({id:'ph'+(++phSeq),n:phSeq,file,url:URL.createObjectURL(file),type:vUp(),status:$('#v-autoread').checked?'wait':'idle'})}
+  vThumbs();phPump();
+}
+$('#v-files').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+const drop=$('#v-drop');
+['dragenter','dragover'].forEach(x=>drop.addEventListener(x,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(x=>drop.addEventListener(x,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+$('#v-thumbs').addEventListener('click',e=>{
+  const r=e.target.dataset.fread,x=e.target.dataset.fr;
+  if(r){const c=vfiles.find(o=>o.id===r);if(c){c.status='wait';c.err='';if(!$('#v-autoread').checked){$('#v-autoread').checked=true}vThumbs();phPump()}}
+  if(x){const c=vfiles.find(o=>o.id===x);if(c)URL.revokeObjectURL(c.url);vfiles=vfiles.filter(o=>o.id!==x);
+    ['sales','purchase'].forEach(t=>{vd[t]=vd[t].filter(o=>o.src!==x);if(!vd[t].length)vd[t].push(blank())});saveDraft();vThumbs();vRows()}
+});
+$('#v-thumbs').addEventListener('change',e=>{const id=e.target.dataset.fs;const c=id&&vfiles.find(x=>x.id===id);if(!c)return;c.type=e.target.value;c.manual=true;c.moved='';if(c.status==='done'){phCheck(c);phPlace(c)}vThumbs();vRows()});
+$('#v-autoread').addEventListener('change',e=>{if(e.target.checked){vfiles.forEach(c=>{if(c.status==='idle')c.status='wait'});vThumbs();phPump()}});
+const vMsg=(t,c)=>{const m=$('#v-msg');m.textContent=t;m.className='vmsg '+(c||'')};
+const clean=b=>live(b).map(x=>({...(x.src?{fromPhoto:true}:{}),no:x.no.trim(),date:x.date.trim(),party:x.party.trim(),ppan:x.ppan.trim(),amt:r2(num2(x.amt)),rate:num2(x.rate),vat:r2(num2(x.amt)*num2(x.rate)/100)}));
+let busy=false;
+$('#vat-form').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;if(!client)return vMsg('Please sign in with your client user ID first.','bad');
+  const firm=$('#v-firm').value.trim(),pan=$('#v-pan').value.trim(),mobile=$('#v-mobile').value.trim();
+  if(!firm)return vMsg('Enter your firm name.','bad');
+  if(!/^\d{9}$/.test(pan))return vMsg('PAN / VAT number must be 9 digits.','bad');
+  if(mobile&&!mobOk(mobile))return vMsg('Enter a 10-digit Nepali mobile number.','bad');
+  if(vfiles.some(c=>c.status==='busy'||c.status==='wait'))return vMsg('Claude is still reading your bill photos. Wait until every photo is read, check the entries, then submit.','bad');
+  const sales=clean(vd.sales),purchase=clean(vd.purchase);
+  if(!sales.length&&!purchase.length)return vMsg('Add at least one sales or purchase bill.','bad');
+  const bad=[...sales,...purchase].find(x=>!x.no||!(x.amt>0));
+  if(bad)return vMsg('Each bill needs a bill number and a taxable amount.','bad');
+  const badPan=[...sales,...purchase].find(x=>x.ppan&&!/^\d{9}$/.test(x.ppan));
+  if(badPan)return vMsg(`Party PAN on bill ${badPan.no} must be 9 digits.`,'bad');
+  busy=true;$('#v-submit').disabled=true;vMsg('Submitting…');
+  try{
+    const [db,user]=await Promise.all([use('db'),use('user')]);
+    const uid=user?await user.id():null;
+    if(!db||!uid){vMsg('Submitting is not available here. Please open this page signed in to Claude with the link our office shared with you.','bad');return}
+    let images=[];
+    if(vfiles.length){
+      const assets=await use('assets');
+      if(!assets){vMsg('Photo upload is not available for your account. Remove the photos to submit the bills, and send the photos to our office.','bad');return}
+      for(let i=0;i<vfiles.length;i++){vMsg(`Uploading photo ${i+1} of ${vfiles.length}…`);const f=vfiles[i];const a=await assets.upload(f.file);images.push({id:a.id,name:f.file.name.slice(0,120),type:f.type})}
+    }
+    const S=sumBills(sales),P=sumBills(purchase),at=Date.now();
+    const body={firm,pan,mobile,fy:$('#v-fy').value,month:$('#v-month').value,sales,purchase,images,
+      totals:{salesAmt:r2(S.amt),salesVat:r2(S.vat),purAmt:r2(P.amt),purVat:r2(P.vat)},status:'Received',at,client:client.id};
+    const ref=db.collection(`vat/${uid}/subs`).doc();
+    await ref.set(body);
+    {const vr=db.doc(`vat/${uid}`);let ex=false;try{const g=await vr.get();ex=!!(g&&g.exists)}catch(e){}
+     ex?await vr.update({firm,pan,last:at}):await vr.set({firm,pan,last:at})}
+    vfiles.forEach(f=>URL.revokeObjectURL(f.url));vfiles=[];vThumbs();
+    vd={sales:[blank()],purchase:[blank()]};saveDraft();vRows();
+    vMsg(`Thank you. Your ${body.month} ${body.fy} bills were submitted (reference ${ref.id.slice(-6).toUpperCase()}). Our team will enter them in the IRD system.`,'ok');
+  }catch(err){
+    vMsg(err&&err.code==='quota_exceeded'?'Our storage is full right now. Please contact our office.':err&&err.code==='invalid_argument'?'Your account cannot submit bills on this page. Please ask our office for access.':'Could not submit right now. Please try again in a moment.','bad');
+  }finally{busy=false;$('#v-submit').disabled=false}
+});
+(()=>{const b=toBS();if(!b)return;let m=b.m-1,y=b.y;if(m<1){m=12;y--}
+  const fy=m>=4?y:y-1,lab=s=>`${s}/${p2((s+1)%100)}`;
+  $('#v-fy').innerHTML=[fy-2,fy-1,fy].map(s=>`<option${s===fy?' selected':''}>${lab(s)}</option>`).join('');
+  $('#v-month').value=BS_M[m-1];})();
+vRows();
+
+/* ---------- staff: VAT clients from the portal ---------- */
+let subs={},vatUnsub=null,firmSel=null,firmType='sales',staffDb=null;
+const allSubs=()=>Object.values(subs).flat();
+function firms(){
+  const m={};allSubs().forEach(x=>{const k=String(x.pan||'');(m[k]=m[k]||{pan:k,firm:x.firm,mobile:x.mobile,list:[],last:0}).list.push(x);if(x.at>m[k].last){m[k].last=x.at;m[k].firm=x.firm;m[k].mobile=x.mobile}});
+  return Object.values(m).sort((a,b)=>String(a.firm).localeCompare(String(b.firm)));
+}
+let firmKeys='';
+/* dashboard: VAT submission status (Received / Entered in IRD) updates as staff change it */
+const isIrd=x=>x.status==='Entered in IRD';
+function renderVatDash(){
+  const A=allSubs(),done=A.filter(isIrd).length;
+  $('#k-vat').textContent=A.length;$('#k-ird').textContent=done;$('#k-wait').textContent=A.length-done;
+  const L=A.filter(x=>!isIrd(x)).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,5);
+  $('#ov-vat').innerHTML=L.length?L.map(x=>`<div class="mini-row" data-ovf="${esc(x.pan)}" role="button" tabindex="0" title="Open this firm"><b>${esc(x.firm)}</b><span>${esc(x.month)} ${esc(x.fy)} · ${(x.sales||[]).length} sales, ${(x.purchase||[]).length} purchase<em class="pill ${isIrd(x)?'done':'wait'}" style="font-style:normal">${isIrd(x)?'Entered in IRD':'Received'}</em></span></div>`).join(''):`<p class="empty">${A.length?'All VAT submissions are entered in IRD.':'No VAT submissions yet.'}</p>`;
+}
+function renderFirms(note){
+  const F=firms();renderVatDash();
+  const keys=F.map(f=>f.pan+'|'+f.firm).join(',');
+  if(keys!==firmKeys){firmKeys=keys;const sel=$('#sf-firm');
+    sel.innerHTML=`<option value="">${F.length?'Select a firm':'No firms yet'}</option>`+F.map(f=>`<option value="${esc(f.pan)}" title="PAN ${esc(f.pan)}">${esc(f.firm)}</option>`).join('');
+    sel.value=F.some(f=>f.pan===firmSel)?firmSel:'';}
+  $('#sf-note').textContent=note||(F.length?'':'No bills submitted yet.');
+  $('#side-firms').classList.toggle('on',pane==='firm');
+  if(pane==='firm')renderFirm();
+}
+function renderFirm(){
+  const f=firms().find(x=>x.pan===firmSel);if(!f){$('#f-name').textContent='Firm not found';return}
+  $('#f-name').textContent=f.firm;$('#f-meta').textContent=`PAN ${f.pan}${f.mobile?' · '+f.mobile:''}`;
+  $('#f-kind').textContent=firmType==='sales'?'Sales items details':'Purchase items details';
+  const periods=[...new Set(f.list.sort((a,b)=>b.at-a.at).map(x=>x.month+' '+x.fy))];
+  const cur=$('#f-period').value;
+  $('#f-period').innerHTML='<option value="">All months</option>'+periods.map(p=>`<option${p===cur?' selected':''}>${esc(p)}</option>`).join('');
+  const per=$('#f-period').value, L=f.list.filter(x=>!per||x.month+' '+x.fy===per);
+  const rows=L.flatMap(x=>(x[firmType]||[]).map(b=>({...b,per:x.month+' '+x.fy})));
+  const T=rows.reduce((a,b)=>{a.amt+=+b.amt||0;a.vat+=+b.vat||0;return a},{amt:0,vat:0});
+  const word=firmType==='sales'?'Sales':'Purchase',party=firmType==='sales'?'Buyer':'Supplier';
+  $('#f-sum').innerHTML=`<div><span>${word} bills</span><b>${rows.length}</b></div><div><span>Taxable amount</span><b>${fmt2(T.amt)}</b></div><div><span>${firmType==='sales'?'Output':'Input'} VAT</span><b>${fmt2(T.vat)}</b></div><div class="net"><span>Total with VAT</span><b>${fmt2(T.amt+T.vat)}</b></div>`;
+  $('#f-table').innerHTML=rows.length?`<table class="bills" style="min-width:760px"><thead><tr><th>Month</th><th>Bill no.</th><th>Date</th><th>${party}</th><th>${party} PAN</th><th style="text-align:right">Taxable</th><th style="text-align:right">VAT %</th><th style="text-align:right">VAT</th><th style="text-align:right">Total</th></tr></thead><tbody>${rows.map(b=>`<tr><td>${esc(b.per)}</td><td>${esc(b.no)}</td><td>${esc(b.date)}</td><td>${esc(b.party)}</td><td>${esc(b.ppan)}</td><td class="num">${nf(+b.amt||0)}</td><td class="num">${esc(b.rate)}</td><td class="num">${nf(+b.vat||0)}</td><td class="num">${nf((+b.amt||0)+(+b.vat||0))}</td></tr>`).join('')}</tbody></table>`:`<p class="empty">No ${word.toLowerCase()} bills for this ${per?'month':'firm'} yet.</p>`;
+  const imgs=L.flatMap(x=>(x.images||[]).filter(i=>i.type===firmType));
+  $('#f-gal').innerHTML=imgs.length?`<div class="gal">${imgs.map(i=>`<a href="/_blob/${encodeURIComponent(i.id)}" target="_blank" rel="noopener" title="${esc(i.name)}"><img src="/_blob/${encodeURIComponent(i.id)}" alt="${esc(i.name)}" loading="lazy"></a>`).join('')}</div>`:`<p class="empty">No ${word.toLowerCase()} bill photos.</p>`;
+  $('#f-subs').innerHTML=L.map(x=>`<div><span><b>${esc(x.month)} ${esc(x.fy)}</b> · ${(x.sales||[]).length} sales, ${(x.purchase||[]).length} purchase · sent ${esc(bsDate(x.at,'time'))}</span><select data-sub="${esc(x.uid)}|${esc(x.id)}" aria-label="Status"><option${x.status!=='Entered in IRD'?' selected':''}>Received</option><option${x.status==='Entered in IRD'?' selected':''}>Entered in IRD</option></select></div>`).join('');
+  $('#f-copied').textContent='';
+}
+const seenPw={};
+async function syncPw(uid){
+  try{const g=await staffDb.doc(`vat/${uid}/acct/pw`).get();const o=g&&g.exists?g.data():null;if(!o||!o.acct||!o.hash)return;
+    const c=await getClient(o.acct);if(!c||(o.at||0)<=(c.pwAt||c.at||0))return;
+    await putClient({...c,alg:o.alg,it:o.it,salt:o.salt,hash:o.hash,pwAt:o.at,pwBy:'client'});clRefresh()}catch(e){}
+}
+async function loadSubs(uid){
+  try{const q=await staffDb.collection(`vat/${uid}/subs`).orderBy('at','desc').limit(200).get();subs[uid]=q.docs.map(d=>({...d.data(),id:d.id,uid}));renderFirms()}catch(e){}
+}
+async function startVat(){
+  if(vatUnsub)return;
+  const [db,user]=await Promise.all([use('db'),use('user')]);
+  if(!db){renderFirms('Submissions appear here when this page is opened on claude.ai.');return}
+  const editor=user?await user.canEdit():null;
+  if(editor===false){renderFirms('Only staff with Editor access to this site can see submitted bills.');return}
+  staffDb=db;renderFirms('Loading submissions…');
+  const seen={};const tm=setTimeout(()=>renderFirms('Submissions cannot be reached yet.'),10000);
+  vatUnsub=db.collection('vat').onSnapshot(snap=>{
+    if(!snap.metadata.fromCache)clearTimeout(tm);
+    const ids=new Set(snap.docs.map(d=>d.id));
+    Object.keys(subs).forEach(u=>{if(!ids.has(u))delete subs[u]});
+    snap.docs.forEach(d=>{const x=d.data(),l=x.last;if(seen[d.id]!==l){seen[d.id]=l;loadSubs(d.id)}if(x.pwAt&&seenPw[d.id]!==x.pwAt){seenPw[d.id]=x.pwAt;syncPw(d.id)}});
+    renderFirms();
+  },()=>{clearTimeout(tm);renderFirms('Submissions could not be loaded.')});
+}
+function pickFirm(){firmSel=$('#sf-firm').value||null;firmType=$('#sf-type').value;if(!firmSel){if(pane==='firm')showPane('overview');renderFirms();return}showPane('firm');renderFirms()}
+$('#sf-firm').addEventListener('change',()=>{$('#f-period').value='';pickFirm()});
+$('#sf-type').addEventListener('change',pickFirm);
+$('#f-period').addEventListener('change',renderFirm);
+const ovOpen=e=>{const r=e.target.closest('[data-ovf]');if(!r||(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();$('#sf-firm').value=r.dataset.ovf;$('#f-period').value='';pickFirm()};
+$('#ov-vat').addEventListener('click',ovOpen);$('#ov-vat').addEventListener('keydown',ovOpen);
+$('#f-subs').addEventListener('change',async e=>{
+  const v=e.target.dataset.sub;if(!v||!staffDb)return;const [uid,id]=v.split('|');
+  const x=(subs[uid]||[]).find(s=>s.id===id),prev=x?x.status:'Received';if(x)x.status=e.target.value;renderVatDash();
+  try{await staffDb.doc(`vat/${uid}/subs/${id}`).update({status:e.target.value})}catch(err){if(x)x.status=prev;e.target.value=prev==='Entered in IRD'?'Entered in IRD':'Received';renderVatDash()}
+});
+$('#f-copy').addEventListener('click',async()=>{
+  const t=$('#f-table table');if(!t)return;
+  const txt=[...t.rows].map(r=>[...r.cells].map(c=>c.textContent).join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('#f-copied').textContent='Copied. Paste into a spreadsheet, or use it while entering the bills on ird.gov.np.'}catch(err){$('#f-copied').textContent='Copy was blocked by the browser.'}
+});
+
+/* ---------- Excel export ---------- */
+let xlLib=null;
+const getXL=()=>xlLib||(xlLib=new Promise((ok,no)=>{if(window.XLSX)return ok(window.XLSX);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=()=>ok(window.XLSX);sc.onerror=()=>{xlLib=null;no()};document.head.appendChild(sc)}));
+const fNote=t=>$('#f-copied').textContent=t;
+function itemRows(list,type,withFirm){
+  const party=type==='sales'?'Buyer':'Supplier';
+  const head=[...(withFirm?['Firm name','Firm PAN']:[]),'Fiscal year','Month','Bill no.','Bill date (BS)',party+' name',party+' PAN','Taxable amount (Rs)','VAT %','VAT amount (Rs)','Total (Rs)','Status'];
+  const rows=[];let ta=0,tv=0;
+  list.forEach(x=>(x[type]||[]).forEach(b=>{const a=+b.amt||0,v=+b.vat||0;ta+=a;tv+=v;rows.push([...(withFirm?[x.firm,x.pan]:[]),x.fy,x.month,b.no,b.date,b.party,b.ppan,a,+b.rate||0,v,r2(a+v),x.status||'Received'])}));
+  const pad=withFirm?2:0;const tot=Array(head.length).fill('');tot[0]='Total';tot[6+pad]=r2(ta);tot[8+pad]=r2(tv);tot[9+pad]=r2(ta+tv);
+  return [head,...rows,[],tot];
+}
+function summaryRows(list,withFirm){
+  const head=[...(withFirm?['Firm name','Firm PAN']:[]),'Fiscal year','Month','Sales bills','Sales taxable (Rs)','Output VAT (Rs)','Purchase bills','Purchase taxable (Rs)','Input VAT (Rs)','VAT payable / (credit) (Rs)','Status','Submitted on (BS)'];
+  return [head,...list.slice().sort((a,b)=>String(a.firm).localeCompare(String(b.firm))||a.at-b.at).map(x=>{const t=x.totals||{};return [...(withFirm?[x.firm,x.pan]:[]),x.fy,x.month,(x.sales||[]).length,t.salesAmt||0,t.salesVat||0,(x.purchase||[]).length,t.purAmt||0,t.purVat||0,r2((t.salesVat||0)-(t.purVat||0)),x.status||'Received',bsDate(x.at,'iso')]})];
+}
+async function exportXL(all){
+  let list,name;
+  if(all){list=allSubs();name='VAT-all-firms'}
+  else{const f=firms().find(x=>x.pan===firmSel);if(!f)return;const per=$('#f-period').value;list=f.list.filter(x=>!per||x.month+' '+x.fy===per);name=`VAT-${f.firm}-${f.pan}${per?'-'+per:''}`}
+  if(!list.length)return fNote('There is nothing to export yet.');
+  const dl=await use('downloads');
+  if(!dl)return fNote('Excel export works when this page is opened on claude.ai.');
+  fNote('Preparing Excel file…');
+  let X;try{X=await getXL()}catch(e){return fNote('Could not load the Excel tool. Check your connection and try again.')}
+  const wb=X.utils.book_new();
+  const sheet=(rows,title)=>{const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=rows[0].map((h,i)=>({wch:Math.max(String(h).length+2,...rows.slice(1).map(r=>String(r[i]??'').length+2),10)}));X.utils.book_append_sheet(wb,ws,title)};
+  sheet(itemRows(list,'sales',all),'Sales items');
+  sheet(itemRows(list,'purchase',all),'Purchase items');
+  sheet(summaryRows(list,all),'Monthly summary');
+  const data=X.write(wb,{bookType:'xlsx',type:'array'});
+  try{await dl.save({filename:name.replace(/[^\w.\- ]+/g,'-').replace(/\s+/g,' ').trim()+'.xlsx',data});fNote('Excel file saved.')}
+  catch(e){fNote(e&&e.code==='declined'?'Download cancelled.':e&&e.code==='rate_limited'?'A download is already waiting for your answer.':'The Excel file could not be saved here.')}
+}
+$('#f-xl').addEventListener('click',()=>exportXL(false));
+$('#f-xl-all').addEventListener('click',()=>exportXL(true));
+
+/* ---------- VAT clients: accounts made by staff ---------- */
+const cid=s=>String(s).trim().toLowerCase().replace(/[^a-z0-9._-]/g,'');
+let localCl=load('pmn-clients',{}),clients=[],clLive=false,clStarted=false,client=sessGet(CK,IDLE_C);save('pmn-client',null);
+async function getClient(id){const db=await use('db');if(db){try{const s=await db.doc(`clients/${id}`).get();const d=s&&s.data?s.data():null;if(d)return d}catch(e){}}return localCl[id]||null}
+async function putClient(c){const db=await use('db');if(db)await db.doc(`clients/${c.id}`).set(c);localCl[c.id]=c;save('pmn-clients',localCl)}
+async function dropClient(id){const db=await use('db');if(db)await db.doc(`clients/${id}`).delete();delete localCl[id];save('pmn-clients',localCl)}
+const clRefresh=()=>{if(!clLive){clients=Object.values(localCl);renderClients()}};
+async function startClients(){
+  if(clStarted)return;clStarted=true;const db=await use('db');
+  if(!db)return clRefresh();
+  try{db.collection('clients').onSnapshot(s=>{clLive=true;clients=s.docs.map(d=>d.data());renderClients()},()=>{clLive=false;clRefresh()})}catch(e){clRefresh()}
+}
+function renderClients(){
+  try{renderCci()}catch(e){}
+  $('#n-cli').textContent=clients.length;
+  const L=clients.slice().sort((a,b)=>String(a.firm).localeCompare(String(b.firm)));
+  $('#cl-list').innerHTML=L.length?`<div class="scroll"><table><thead><tr><th>Firm</th><th>PAN</th><th>User ID</th><th>Mobile</th><th>Registered</th><th></th></tr></thead><tbody>${L.map(c=>`<tr><td><b>${esc(c.firm)}</b></td><td>${esc(c.pan)}</td><td>${esc(c.id)}${c.pwBy==='client'?' <span class="pill" title="The client changed their password in the VAT portal">Changed by client</span>':''}${c.alg?'':' <span class="pill" title="Issue a new password to upgrade this account to the stronger password format">Old password format</span>'}</td><td>${esc(c.mobile||'')}</td><td>${esc(bsDate(c.at))}</td><td style="white-space:nowrap"><button type="button" class="lnk" data-cr="${esc(c.id)}">New password</button> <button type="button" class="del" data-cd="${esc(c.id)}">Remove</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No clients registered yet. Register your first VAT client above.</p>';
+}
+const clNote=h=>{$('#cl-note').innerHTML=h;$('#cl-note').classList.add('show')};
+/* WhatsApp: opens WhatsApp with the client's number and the new password ready; staff press Send */
+const waMsg=(firm,id,pw,isNew)=>`Namaste ${firm},\n\n${isNew?'Your account for the Pathibhara Management Nepal VAT Bill Portal is ready.':'Your password for the Pathibhara Management Nepal VAT Bill Portal has been reset. The old password no longer works.'}\n\nUser ID: ${id}\nNew password: ${pw}\n\nSign in from the VAT Bill Portal menu on our website. Please keep this password private and do not share it with anyone.\n\n- Pathibhara Management Nepal`;
+const waUrl=(mobile,msg)=>{const m=normM(mobile||'');return /^9[678]\d{8}$/.test(m)?`https://wa.me/977${m}?text=${encodeURIComponent(msg)}`:''};
+let waText='';
+/* open a tab during the click itself (browsers block tabs opened later), then send it to WhatsApp once the account is saved */
+function waOpen(m){if(!waUrl(m,'x'))return null;try{const w=window.open('','_blank');if(w){try{w.document.title='Opening WhatsApp…';w.document.body.textContent='Opening WhatsApp…'}catch(e){}}return w}catch(e){return null}}
+function waGo(w,url){if(!w||w.closed)return false;try{w.opener=null;w.location.href=url;return true}catch(e){try{w.close()}catch(_){}return false}}
+const waShut=w=>{try{w&&w.close()}catch(e){}};
+function waAfter(ok){const h=$('#wa-hint');if(!h)return;h.textContent=ok?'WhatsApp opened in a new tab with the message ready. Press Send there. If it did not open, click Send on WhatsApp.':$('#wa-go').getAttribute('aria-disabled')==='true'?h.textContent:'Your browser did not let WhatsApp open by itself. Click Send on WhatsApp.'}
+function waBox(mobile,msg){
+  waText=msg;const u=waUrl(mobile,msg);
+  return `<div class="wa-box"><div class="field"><label for="wa-m">Client's WhatsApp number</label><input id="wa-m" inputmode="tel" placeholder="98XXXXXXXX" value="${esc(mobile||'')}" autocomplete="off"></div><a class="btn wa-btn" id="wa-go" target="_blank" rel="noopener noreferrer" href="${esc(u||'#')}" aria-disabled="${u?'false':'true'}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>Send on WhatsApp</a><p class="wa-hint" id="wa-hint">${u?'WhatsApp opens with the message ready. Check it and press Send.':'Enter the client\'s 10-digit mobile number to send the password on WhatsApp.'}</p></div>`;
+}
+$('#cl-note').addEventListener('input',e=>{if(e.target.id!=='wa-m')return;const u=waUrl(e.target.value,waText),a=$('#wa-go');a.href=u||'#';a.setAttribute('aria-disabled',u?'false':'true');$('#wa-hint').textContent=u?'WhatsApp opens with the message ready. Check it and press Send.':'Enter the client\'s 10-digit mobile number to send the password on WhatsApp.'});
+$('#cl-note').addEventListener('click',e=>{const a=e.target.closest('#wa-go');if(a&&a.getAttribute('aria-disabled')==='true')e.preventDefault()});
+$('#cl-pass').value=genPw();
+$('#cl-gen').addEventListener('click',()=>{$('#cl-pass').value=genPw()});
+let clBusy=false;
+$('#cl-form').addEventListener('submit',async e=>{
+  e.preventDefault();if(clBusy)return;const f=$('#cl-firm').value.trim(),p=$('#cl-pan').value.trim(),m=$('#cl-mobile').value.trim(),id=cid($('#cl-user').value),pw=$('#cl-pass').value.trim(),er=$('#cl-err');
+  $('#cl-note').classList.remove('show');
+  if(!f)return er.textContent='Enter the firm name.';
+  if(!/^\d{9}$/.test(p))return er.textContent='PAN / VAT number must be 9 digits.';
+  if(!mobOk(m))return er.textContent='Enter the client\'s 10-digit WhatsApp mobile number, e.g. 98XXXXXXXX. Their user ID and password are sent to it.';
+  if(id.length<3)return er.textContent='User ID needs at least 3 letters or numbers.';
+  {const iss=pwIssue(pw,id);if(iss)return er.textContent=iss.replace('user name','user ID')}
+  if(clients.some(c=>c.id===id))return er.textContent='That user ID is already taken.';
+  const w=waOpen(m),go=e.target.querySelector('[type=submit]');clBusy=true;go.disabled=true;
+  try{
+    if(await getClient(id)){waShut(w);return er.textContent='That user ID is already taken.'}
+    er.textContent='';
+    try{await putClient({id,firm:f,pan:p,mobile:normM(m),...await mkPw(pw),at:Date.now(),by:staff?staff.name:''})}catch(x){waShut(w);return er.textContent='Could not save the client. Only staff with Editor access can register clients.'}
+    clRefresh();const msg=waMsg(f,id,pw,true);
+    clNote(`Registered ${esc(f)}. Login details for the client: User ID <b>${esc(id)}</b> · Password <b>${esc(pw)}</b>. The password is not shown again.`+waBox(m,msg));
+    waAfter(waGo(w,waUrl(m,msg)));
+    ['#cl-firm','#cl-pan','#cl-mobile','#cl-user'].forEach(i=>$(i).value='');$('#cl-pass').value=genPw();
+  }finally{clBusy=false;go.disabled=false}
+});
+$('#cl-list').addEventListener('click',async e=>{
+  const r=e.target.dataset.cr,d=e.target.dataset.cd;
+  if(r){const c=clients.find(x=>x.id===r);if(!c)return;const pw=genPw(),w=waOpen(c.mobile);
+    try{await putClient({...c,...await mkPw(pw),pwAt:Date.now(),pwBy:'staff'});clRefresh();const msg=waMsg(c.firm,c.id,pw,false);clNote(`New password for ${esc(c.firm)}: User ID <b>${esc(c.id)}</b> · Password <b>${esc(pw)}</b>. The old password no longer works.`+waBox(c.mobile,msg));waAfter(waGo(w,waUrl(c.mobile,msg)));$('#cl-note').scrollIntoView({block:'nearest'})}catch(x){waShut(w);$('#cl-err').textContent='Could not change the password.'}}
+  if(d){try{await dropClient(d);clRefresh()}catch(x){$('#cl-err').textContent='Could not remove the client.'}}
+});
+/* client sign in on the VAT portal */
+function vGate(){
+  $('#v-login').hidden=!!client;$('#v-app').hidden=!client;
+  ['#v-firm','#v-pan'].forEach(s=>$(s).readOnly=!!client);
+  if(client){$('#v-who-n').textContent=`${client.firm} (${client.id})`;$('#v-firm').value=client.firm;$('#v-pan').value=client.pan;if(!$('#v-mobile').value&&client.mobile)$('#v-mobile').value=client.mobile}
+}
+let vlBusy=false;
+$('#vl-form').addEventListener('submit',async e=>{
+  e.preventDefault();if(vlBusy)return;const id=cid($('#vl-user').value),pw=$('#vl-pass').value,er=$('#vl-err'),go=e.target.querySelector('[type=submit]');
+  const left=lockLeft('client');if(left)return er.textContent=lockMsg(left);
+  if(!id||!pw)return er.textContent='Enter your user ID and password.';
+  er.textContent='';vlBusy=true;go.disabled=true;go.textContent='Checking…';
+  try{
+    const c=await getClient(id);
+    if(!c||!await ckPw(await pwRecFor(c),pw)){$('#vl-pass').value='';return er.textContent=lockFail('client','User ID or password is not correct. Contact our office if you need help.')}
+    lockOk('client');client=newSess({id:c.id,firm:c.firm,pan:c.pan,mobile:c.mobile||''});SS.set(CK,client);$('#vl-pass').value='';vGate();
+  }finally{vlBusy=false;go.disabled=false;go.textContent='Sign in to the portal'}
+});
+function clientOut(msg){$('#v-pwf').hidden=true;$('#v-chpw').setAttribute('aria-expanded','false');$('#v-pw-note').classList.remove('show');['#vp-cur','#vp-new','#vp-new2'].forEach(i=>$(i).value='');client=null;SS.set(CK,null);['#v-firm','#v-pan','#v-mobile'].forEach(s=>$(s).value='');vGate();if(msg)$('#vl-err').textContent=msg}
+$('#v-out').addEventListener('click',()=>clientOut());
+/* client changes their own password: saved in their private area vat/{their id}/acct/pw;
+   staff copy it into the client account the next time they open the staff page */
+async function myPwRef(){const [db,user]=await Promise.all([use('db'),use('user')]);const uid=user?await user.id():null;return db&&uid?{db,uid,ref:db.doc(`vat/${uid}/acct/pw`)}:null}
+async function pwRecFor(c){
+  try{const m=await myPwRef();if(!m)return c;const g=await m.ref.get();const o=g&&g.exists?g.data():null;
+    if(o&&o.acct===c.id&&o.hash&&(o.at||0)>(c.pwAt||c.at||0))return o}catch(e){}
+  return c}
+$('#v-chpw').addEventListener('click',()=>{const f=$('#v-pwf'),open=f.hidden;f.hidden=!open;$('#v-chpw').setAttribute('aria-expanded',open);$('#vp-err').textContent='';$('#v-pw-note').classList.remove('show');if(open)setTimeout(()=>$('#vp-cur').focus(),30);else['#vp-cur','#vp-new','#vp-new2'].forEach(i=>$(i).value='')});
+$('#vp-x').addEventListener('click',()=>{$('#v-pwf').hidden=true;$('#v-chpw').setAttribute('aria-expanded','false');['#vp-cur','#vp-new','#vp-new2'].forEach(i=>$(i).value='');$('#v-chpw').focus()});
+let vpBusy=false;
+$('#v-pwf').addEventListener('submit',async e=>{
+  e.preventDefault();if(vpBusy||!client)return;const er=$('#vp-err'),go=$('#vp-go'),cur=$('#vp-cur').value,n1=$('#vp-new').value,n2=$('#vp-new2').value;
+  const left=lockLeft('client-chg');if(left)return er.textContent=lockMsg(left);
+  if(!cur)return er.textContent='Enter your current password.';
+  {const iss=pwIssue(n1,client.id);if(iss)return er.textContent=iss.replace('user name','user ID')}
+  if(n1!==n2)return er.textContent='The two new passwords do not match.';
+  if(n1===cur)return er.textContent='The new password must be different from the current one.';
+  vpBusy=true;go.disabled=true;go.textContent='Saving…';er.textContent='';
+  try{
+    const m=await myPwRef();if(!m)return er.textContent='Changing your password works when this page is opened on claude.ai, signed in with the link our office shared with you.';
+    const c=await getClient(client.id);if(!c)return er.textContent='Your account could not be found. Contact our office.';
+    if(!await ckPw(await pwRecFor(c),cur)){$('#vp-cur').value='';return er.textContent=lockFail('client-chg','Your current password is not correct.')}
+    lockOk('client-chg');const at=Date.now();
+    await m.ref.set({acct:client.id,...await mkPw(n1),at});
+    {const vr=m.db.doc(`vat/${m.uid}`);let ex=false;try{const g=await vr.get();ex=!!(g&&g.exists)}catch(e){}
+     ex?await vr.update({pwAt:at}):await vr.set({firm:client.firm,pan:client.pan,last:0,pwAt:at})}
+    ['#vp-cur','#vp-new','#vp-new2'].forEach(i=>$(i).value='');$('#v-pwf').hidden=true;$('#v-chpw').setAttribute('aria-expanded','false');
+    $('#v-pw-note').textContent='Your password has been changed. Use the new password the next time you sign in.';$('#v-pw-note').classList.add('show');
+  }catch(x){er.textContent='Your password could not be changed. Check your connection and try again.'}
+  finally{vpBusy=false;go.disabled=false;go.textContent='Save new password'}
+});
+/* keep active sessions alive while in use; end them after inactivity */
+let lastTouch=0;
+['pointerdown','keydown','input'].forEach(t=>addEventListener(t,()=>{const n=Date.now();if(n-lastTouch<10000)return;lastTouch=n;
+  if(staff&&alive(staff,IDLE_S)){staff.last=n;SS.set(SK,staff)}
+  if(client&&alive(client,IDLE_C)){client.last=n;SS.set(CK,client)}},{capture:true,passive:true}));
+function sessCheck(){
+  if(staff&&!alive(staff,IDLE_S))staffOut('You were signed out after 15 minutes without activity. Sign in again to continue.');
+  if(client&&!alive(client,IDLE_C))clientOut('You were signed out after 30 minutes without activity. Please sign in again.');
+}
+setInterval(sessCheck,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sessCheck()});
+vGate();
+
+/* ---------- reports: income and expense ledgers, P/L ---------- */
+const LG={
+ exp:{key:'pmn-exp',t:'Expense ledger',mode:'Paid by',note:'Record every business expense. Each entry is debited in the Profit and Loss account.',heads:['Purchases','Salaries and wages','Office rent','Electricity and water','Telephone and internet','Office expenses','Printing and stationery','Advertising','Travel and transport','Repairs and maintenance','Insurance','Depreciation','Interest paid','Bank charges','Audit fees','Other expenses']},
+ inc:{key:'pmn-inc',t:'Income ledger',mode:'Received in',note:'Record every business income. Each entry is credited in the Profit and Loss account.',heads:['Service fees','Sales','Commission received','Interest received','Rent received','Discount received','Other income']}};
+const lgData={exp:load('pmn-exp',[]),inc:load('pmn-inc',[])};
+const today=()=>bsDate(Date.now(),'iso');
+function bsOk(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v).trim());if(!m)return false;const y=+m[1],mo=+m[2],d=+m[3],row=BS_T[y-BS_Y0];return !!row&&mo>=1&&mo<=12&&d>=1&&d<=row[mo-1]}
+function adIsoToBs(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?bsDate(new Date(+m[1],+m[2]-1,+m[3]),'iso'):v}
+['exp','inc'].forEach(k=>{let ch=false;lgData[k].forEach(x=>{if(!x.bs){x.date=adIsoToBs(x.date);x.bs=1;ch=true}});if(ch)save(LG[k].key,lgData[k])});
+const dd=s=>String(s).split('-').reverse().join('/');
+const lgHost=$('.st-main>.fine');
+Object.entries(LG).forEach(([k,c])=>lgHost.insertAdjacentHTML('beforebegin',`<div data-p="${k}" hidden><div class="panel"><h3>${c.t}</h3><p class="fine" style="margin:0 0 14px">${c.note}</p><form data-lg="${k}" novalidate><div class="row3"><div class="field"><label for="lg-${k}-date">Date (BS)</label><input id="lg-${k}-date" value="${today()}" placeholder="YYYY-MM-DD" inputmode="numeric" maxlength="10" autocomplete="off"></div><div class="field"><label for="lg-${k}-head">Account head</label><select id="lg-${k}-head">${c.heads.map(h=>`<option>${h}</option>`).join('')}</select></div><div class="field"><label for="lg-${k}-amt">Amount (Rs)</label><input id="lg-${k}-amt" inputmode="decimal" placeholder="0" autocomplete="off"></div></div><div class="row3"><div class="field"><label for="lg-${k}-desc">Particulars</label><input id="lg-${k}-desc" autocomplete="off" placeholder="e.g. bill no., party name"></div><div class="field"><label for="lg-${k}-mode">${c.mode}</label><select id="lg-${k}-mode"><option>Cash</option><option>Bank</option><option>Wallet (eSewa / Khalti)</option></select></div><div class="field"><label>&nbsp;</label><button class="btn" type="submit" style="width:100%">Add entry</button></div></div><div class="err" id="lg-${k}-err"></div></form><div class="xlbar"><button type="button" class="btn ghost" data-lgx="${k}">Export ${c.t.toLowerCase()} to Excel</button><span class="xln" id="lg-${k}-xn"></span></div><div class="scroll" id="lg-${k}-list" style="margin-top:10px"></div></div></div>`));
+lgHost.insertAdjacentHTML('beforebegin',`<div data-p="pl" hidden><div class="panel"><h3>Profit and Loss account</h3><p class="fine" style="margin:0 0 14px">Prepared from the income and expense ledgers. Ledger heads are grouped into revenue, cost of sales, operating expenses and finance items. Add opening and closing stock and income tax for the period where they apply.</p><div class="row3"><div class="field"><label for="pl-from">From (BS)</label><input id="pl-from" placeholder="YYYY-MM-DD" inputmode="numeric" maxlength="10" autocomplete="off"></div><div class="field"><label for="pl-to">To (BS)</label><input id="pl-to" placeholder="YYYY-MM-DD" inputmode="numeric" maxlength="10" autocomplete="off"></div><div class="field"><label for="pl-fmt">Format</label><select id="pl-fmt"><option value="st">Statement of profit or loss (NFRS)</option><option value="ac">Trading and Profit &amp; Loss account</option></select></div></div><div class="row3"><div class="field"><label for="pl-os">Opening stock (Rs)</label><input id="pl-os" inputmode="decimal" placeholder="0" autocomplete="off"></div><div class="field"><label for="pl-cs">Closing stock (Rs)</label><input id="pl-cs" inputmode="decimal" placeholder="0" autocomplete="off"></div><div class="field"><label for="pl-tax">Income tax expense (Rs)</label><input id="pl-tax" inputmode="decimal" placeholder="0" autocomplete="off"></div></div><div class="xlbar" style="margin:0 0 14px"><button type="button" class="btn ghost" id="pl-xl">Export report to Excel</button><span class="xln" id="pl-xn"></span></div><div class="vsum" id="pl-sum" style="margin-bottom:16px"></div><div id="pl-out"></div></div></div>`);
+function renderLg(k){
+  const all=lgData[k],c=LG[k];$(`#lg-${k}-n`).textContent=all.length;
+  const L=all.map((x,i)=>[x,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||b[0].at-a[0].at);
+  const tot=all.reduce((a,x)=>a+x.amt,0);
+  $(`#lg-${k}-list`).innerHTML=L.length?`<table class="lgt"><thead><tr><th>Date</th><th>Particulars</th><th>Account head</th><th>${c.mode}</th><th style="text-align:right">Amount (Rs)</th><th></th></tr></thead><tbody>${L.map(([x,i])=>`<tr><td style="white-space:nowrap">${esc(dd(x.date))}</td><td>${esc(x.desc||'')}</td><td>${esc(x.head)}</td><td>${esc(x.mode)}</td><td class="num">${nf(x.amt)}</td><td><button type="button" class="del" data-lgd="${k}|${i}">Delete</button></td></tr>`).join('')}</tbody><tfoot><tr><td colspan="4">Total</td><td class="num">${nf(tot)}</td><td></td></tr></tfoot></table>`:`<p class="empty">No ${k==='exp'?'expense':'income'} entries yet. Add the first one above.</p>`;
+}
+function renderPL(){
+  const from=bsOk($('#pl-from').value)?$('#pl-from').value.trim():'',to=bsOk($('#pl-to').value)?$('#pl-to').value.trim():'',ok=x=>(!from||x.date>=from)&&(!to||x.date<=to);
+  const grp=k=>{const m={};lgData[k].filter(ok).forEach(x=>m[x.head]=r2((m[x.head]||0)+x.amt));return m};
+  const E=grp('exp'),I=grp('inc'),os=r2(num2($('#pl-os').value)),cs=r2(num2($('#pl-cs').value)),tax=r2(num2($('#pl-tax').value));
+  const pick=(m,hs)=>hs.filter(h=>m[h]).map(h=>[h,m[h]]);
+  const rest=(m,ex)=>Object.entries(m).filter(([h])=>!ex.includes(h)).sort((a,b)=>b[1]-a[1]);
+  const sum=l=>r2(l.reduce((a,x)=>a+x[1],0));
+  const REV=pick(I,['Sales','Service fees']),FINI=pick(I,['Interest received']),OI=rest(I,['Sales','Service fees','Interest received']);
+  const PUR=E['Purchases']||0,SELL=pick(E,['Advertising']),DEP=pick(E,['Depreciation']),FINC=pick(E,['Interest paid','Bank charges']),ADM=rest(E,['Purchases','Advertising','Depreciation','Interest paid','Bank charges']);
+  const rev=sum(REV),cos=r2(os+PUR-cs),gp=r2(rev-cos),oi=sum(OI),adm=sum(ADM),sell=sum(SELL),dep=sum(DEP),op=r2(gp+oi-adm-sell-dep),fi=sum(FINI),fc=sum(FINC),pbt=r2(op+fi-fc),np=r2(pbt-tax);
+  const ti=r2(rev+oi+fi),te=r2(PUR+adm+sell+dep+fc);
+  $('#pl-sum').innerHTML=`<div><span>Total income</span><b>${fmt2(ti)}</b></div><div><span>Total expenses</span><b>${fmt2(te)}</b></div><div><span>${gp>=0?'Gross profit':'Gross loss'}</span><b>${fmt2(Math.abs(gp))}</b></div><div class="net"><span>${np>=0?'Net profit':'Net loss'}${tax?' after tax':''}</span><b>${fmt2(Math.abs(np))}</b></div>`;
+  if(!Object.keys(E).length&&!Object.keys(I).length&&!os&&!cs){$('#pl-out').innerHTML='<p class="empty">No income or expense entries for this period.</p>';return}
+  const per=from||to?`for the period ${from?'from '+dd(from):''}${to?' to '+dd(to):' to date'}`:'for all recorded entries';
+  const pn=n=>n<0?`(${nf(-n)})`:nf(n);
+  if($('#pl-fmt').value==='ac'){
+    const cell=x=>x?`<td${x[2]?' class="b"':''}>${esc(x[0])}</td><td class="num${x[2]?' b':''}">${nf(x[1])}</td>`:'<td></td><td></td>';
+    const acc=(t,Dr,Cr)=>{Dr=Dr.filter(Boolean);Cr=Cr.filter(Boolean);const T=Math.max(sum(Dr),sum(Cr)),n=Math.max(Dr.length,Cr.length,1);return `<p class="pl-s">${t}</p><div class="scroll"><table class="pl"><thead><tr><th>Dr. Particulars</th><th style="text-align:right">Amount (Rs)</th><th>Cr. Particulars</th><th style="text-align:right">Amount (Rs)</th></tr></thead><tbody>${Array.from({length:n},(_,i)=>`<tr>${cell(Dr[i])}${cell(Cr[i])}</tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="num">${nf(T)}</td><td>Total</td><td class="num">${nf(T)}</td></tr></tfoot></table></div>`};
+    const tr=acc('Trading Account',[os&&['To Opening stock',os],PUR&&['To Purchases',PUR],gp>0&&['To Gross profit c/d',gp,1]],[...REV.map(([h,a])=>['By '+h,a]),cs&&['By Closing stock',cs],gp<0&&['By Gross loss c/d',-gp,1]]);
+    const pl=acc('Profit and Loss Account',[gp<0&&['To Gross loss b/d',-gp],...[...ADM,...SELL,...DEP,...FINC].map(([h,a])=>['To '+h,a]),tax&&['To Provision for income tax',tax],np>0&&['To Net profit (transferred to capital)',np,1]],[gp>0&&['By Gross profit b/d',gp],...[...OI,...FINI].map(([h,a])=>['By '+h,a]),np<0&&['By Net loss (transferred to capital)',-np,1]]);
+    $('#pl-out').innerHTML=`<div class="pl-t"><b>Pathibhara Management Nepal</b><span>Trading and Profit and Loss Account ${per}</span></div>${tr}${pl}`;
+    return;
+  }
+  const R=[],row=(t,a,b,c)=>R.push([t,a,b,c||'']);
+  const sec=(t,l,neg)=>{if(!l.length)return;const s=neg?-sum(l):sum(l);if(l.length===1&&l[0][0]===t)return row(t,null,s);row(t,null,null,'grp');l.forEach(([h,a],i)=>row(h,l.length>1?a:null,i===l.length-1?s:null,'ind'))};
+  sec('Revenue',REV);
+  if(os||PUR||cs){row('Cost of sales',null,null,'grp');const c=[os&&['Opening stock',os],PUR&&['Add: Purchases',PUR],cs&&['Less: Closing stock',-cs]].filter(Boolean);c.forEach(([h,a],i)=>row(h,c.length>1?a:null,i===c.length-1?-cos:null,'ind'))}
+  row(gp>=0?'Gross profit':'Gross loss',null,gp,'sub');
+  sec('Other income',OI);sec('Administrative expenses',ADM,1);sec('Selling and distribution expenses',SELL,1);sec('Depreciation',DEP,1);
+  row(op>=0?'Operating profit':'Operating loss',null,op,'sub');
+  sec('Finance income',FINI);sec('Finance costs',FINC,1);
+  row(pbt>=0?'Profit before tax':'Loss before tax',null,pbt,'sub');
+  row('Income tax expense',null,-tax);
+  row(np>=0?'Profit for the period':'Loss for the period',null,np,'fin');
+  $('#pl-out').innerHTML=`<div class="pl-t"><b>Pathibhara Management Nepal</b><span>Statement of Profit or Loss ${per}</span></div><div class="scroll"><table class="fs"><thead><tr><th>Particulars</th><th style="text-align:right">Rs</th><th style="text-align:right">Rs</th></tr></thead><tbody>${R.map(([t,a,b,c])=>`<tr class="${c}"><td>${esc(t)}</td><td class="num">${a==null?'':pn(a)}</td><td class="num">${b==null?'':pn(b)}</td></tr>`).join('')}</tbody></table></div><p class="fine">Figures in brackets are deductions.</p>`;
+}
+function renderPLold(){
+  const from=bsOk($('#pl-from').value)?$('#pl-from').value.trim():'',to=bsOk($('#pl-to').value)?$('#pl-to').value.trim():'',ok=x=>(!from||x.date>=from)&&(!to||x.date<=to);
+  const grp=k=>{const m={};lgData[k].filter(ok).forEach(x=>m[x.head]=(m[x.head]||0)+x.amt);return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  const E=grp('exp'),I=grp('inc'),te=E.reduce((a,x)=>a+x[1],0),ti=I.reduce((a,x)=>a+x[1],0),net=r2(ti-te);
+  $('#pl-sum').innerHTML=`<div><span>Total income</span><b>${fmt2(ti)}</b></div><div><span>Total expenses</span><b>${fmt2(te)}</b></div><div class="net"><span>${net>=0?'Net profit':'Net loss'}</span><b>${fmt2(Math.abs(net))}</b></div>`;
+  if(!E.length&&!I.length){$('#pl-out').innerHTML='<p class="empty">No income or expense entries for this period.</p>';return}
+  const Dr=E.map(([h,a])=>['To '+h,a]),Cr=I.map(([h,a])=>['By '+h,a]);
+  if(net>0)Dr.push(['To Net profit (transferred to capital)',net,1]);
+  if(net<0)Cr.push(['By Net loss (transferred to capital)',-net,1]);
+  const n=Math.max(Dr.length,Cr.length),T=Math.max(ti,te);
+  const cell=x=>x?`<td${x[2]?' class="b"':''}>${esc(x[0])}</td><td class="num${x[2]?' b':''}">${nf(x[1])}</td>`:'<td></td><td></td>';
+  const per=from||to?`for the period ${from?'from '+dd(from):''}${to?' to '+dd(to):' to date'}`:'for all recorded entries';
+  $('#pl-out').innerHTML=`<div class="pl-t"><b>Pathibhara Management Nepal</b><span>Profit and Loss Account ${per}</span></div><div class="scroll"><table class="pl"><thead><tr><th>Dr. Particulars (expenses and losses)</th><th style="text-align:right">Amount (Rs)</th><th>Cr. Particulars (incomes and gains)</th><th style="text-align:right">Amount (Rs)</th></tr></thead><tbody>${Array.from({length:n},(_,i)=>`<tr>${cell(Dr[i])}${cell(Cr[i])}</tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="num">${nf(T)}</td><td>Total</td><td class="num">${nf(T)}</td></tr></tfoot></table></div>`;
+}
+const renderReports=()=>{renderLg('exp');renderLg('inc');renderPL()};
+document.querySelectorAll('[data-lg]').forEach(f=>f.addEventListener('submit',e=>{
+  e.preventDefault();const k=f.dataset.lg,er=$(`#lg-${k}-err`),date=$(`#lg-${k}-date`).value,amt=r2(num2($(`#lg-${k}-amt`).value));
+  if(!bsOk(date))return er.textContent='Enter the date in BS as YYYY-MM-DD, for example '+today()+'.';
+  if(!(amt>0))return er.textContent='Enter an amount above zero.';
+  er.textContent='';
+  lgData[k].push({date:date.trim(),bs:1,head:$(`#lg-${k}-head`).value,desc:$(`#lg-${k}-desc`).value.trim(),mode:$(`#lg-${k}-mode`).value,amt,at:Date.now()});save(LG[k].key,lgData[k]);
+  $(`#lg-${k}-amt`).value='';$(`#lg-${k}-desc`).value='';renderReports();$(`#lg-${k}-amt`).focus();
+}));
+/* deleting a ledger entry needs the master password (kept only as a salted PBKDF2 hash) */
+const MASTER={alg:'pbkdf2-sha256',it:210000,salt:'8fa25851cc64b6f9f33cb02aaa945e42',hash:'936fdcb0e7f5c83344f2e50beca02a52f06a4a9d95de9328106c11f100e481ff'};
+let mpwDel=null,mpwBusy=false;const mdlg=$('#mpw');
+document.querySelector('.st-main').addEventListener('click',e=>{const v=e.target.dataset.lgd;if(!v)return;const [k,i]=v.split('|');const x=lgData[k][+i];if(!x)return;
+  mpwDel={k,x};$('#mpw-entry').innerHTML=`<span>${esc(LG[k].t)}</span><b>${esc(dd(x.date))} · ${esc(x.head)} · Rs ${nf(x.amt)}</b>${x.desc?`<span>${esc(x.desc)}</span>`:''}`;
+  $('#mpw-pass').value='';$('#mpw-pass').type='password';$('[data-pwt="mpw-pass"]').textContent='Show';
+  const left=lockLeft('master');$('#mpw-err').textContent=left?lockMsg(left):'';mdlg.showModal();setTimeout(()=>$('#mpw-pass').focus(),30)});
+const mpwClose=()=>{mpwDel=null;$('#mpw-pass').value='';mdlg.close()};
+$('#mpw-no').addEventListener('click',mpwClose);$('#mpw-x').addEventListener('click',mpwClose);
+mdlg.addEventListener('click',e=>{if(e.target===mdlg)mpwClose()});
+mdlg.addEventListener('close',()=>{mpwDel=null;$('#mpw-pass').value=''});
+$('#mpw-f').addEventListener('submit',async e=>{
+  e.preventDefault();if(mpwBusy||!mpwDel)return;const er=$('#mpw-err'),go=$('#mpw-go'),pw=$('#mpw-pass').value;
+  const left=lockLeft('master');if(left)return er.textContent=lockMsg(left);
+  if(!pw)return er.textContent='Enter the master password.';
+  mpwBusy=true;go.disabled=true;go.textContent='Checking…';er.textContent='';
+  try{
+    if(!await ckPw(MASTER,pw)){$('#mpw-pass').value='';return er.textContent=lockFail('master','The master password is not correct.').replace('sign-in is locked','deleting entries is locked')}
+    lockOk('master');const {k,x}=mpwDel,i=lgData[k].indexOf(x);
+    if(i>-1){lgData[k].splice(i,1);save(LG[k].key,lgData[k])}
+    mpwClose();renderReports();
+  }finally{mpwBusy=false;go.disabled=false;go.textContent='Delete entry'}
+});
+['#pl-from','#pl-to'].forEach(s=>$(s).addEventListener('input',renderPL));$('#pl-fmt').addEventListener('change',renderPL);
+['#pl-os','#pl-cs','#pl-tax'].forEach(s=>$(s).addEventListener('input',renderPL));
+renderReports();
+
+/* ---------- Excel export: ledgers and P/L report ---------- */
+async function saveBook(sheets,name,note){
+  const dl=await use('downloads');
+  if(!dl)return note('Excel export works when this page is opened on claude.ai.');
+  note('Preparing Excel file…');
+  let X;try{X=await getXL()}catch(e){return note('Could not load the Excel tool. Check your connection and try again.')}
+  const wb=X.utils.book_new();
+  sheets.forEach(([title,rows])=>{const ws=X.utils.aoa_to_sheet(rows);const w=Math.max(...rows.map(r=>r.length));ws['!cols']=Array.from({length:w},(_,i)=>({wch:Math.min(60,Math.max(10,...rows.filter(r=>r.length>1).map(r=>String(r[i]??'').length+2)))}));X.utils.book_append_sheet(wb,ws,title.slice(0,31))});
+  const data=X.write(wb,{bookType:'xlsx',type:'array'});
+  try{await dl.save({filename:name.replace(/[^\w.\- ]+/g,'-').replace(/\s+/g,' ').trim()+'.xlsx',data});note('Excel file saved.')}
+  catch(e){note(e&&e.code==='declined'?'Download cancelled.':e&&e.code==='rate_limited'?'A download is already waiting for your answer.':'The Excel file could not be saved here.')}
+}
+function exportLedger(k){
+  const c=LG[k],note=t=>$(`#lg-${k}-xn`).textContent=t,all=lgData[k];
+  if(!all.length)return note('There are no entries to export yet.');
+  const L=all.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.at-b.at),tot=r2(all.reduce((a,x)=>a+x.amt,0));
+  const rows=[['Pathibhara Management Nepal'],[c.t+' (dates in BS)'],[],['Date (BS)','Particulars','Account head',c.mode,'Amount (Rs)'],...L.map(x=>[x.date,x.desc||'',x.head,x.mode,x.amt]),[],['Total','','','',tot]];
+  const m={};all.forEach(x=>{const h=m[x.head]=m[x.head]||{n:0,a:0};h.n++;h.a=r2(h.a+x.amt)});
+  const heads=Object.entries(m).sort((a,b)=>b[1].a-a[1].a);
+  const sum=[['Pathibhara Management Nepal'],[c.t+' by account head'],[],['Account head','Entries','Amount (Rs)'],...heads.map(([h,v])=>[h,v.n,v.a]),[],['Total',all.length,tot]];
+  saveBook([[c.t,rows],['By account head',sum]],`${c.t} ${today()}`,note);
+}
+document.querySelector('.st-main').addEventListener('click',e=>{const k=e.target.dataset.lgx;if(k)exportLedger(k)});
+$('#pl-xl').addEventListener('click',()=>{
+  const note=t=>$('#pl-xn').textContent=t,out=$('#pl-out'),tables=[...out.querySelectorAll('table')];
+  if(!tables.length)return note('There is no report to export for this period.');
+  const cellVal=t=>{const v=t.trim();if(/^\(?-?[\d,]+(\.\d+)?\)?$/.test(v)){const n=parseFloat(v.replace(/[(),]/g,''));return /^\(/.test(v)?-n:n}return v};
+  const t=out.querySelector('.pl-t'),rows=[[t?t.querySelector('b').textContent:'Pathibhara Management Nepal'],[t?t.querySelector('span').textContent+' (dates in BS)':''],[]];
+  tables.forEach(tb=>{const h=tb.closest('.scroll')?.previousElementSibling;if(h&&h.classList.contains('pl-s'))rows.push([h.textContent]);[...tb.rows].forEach(r=>rows.push([...r.cells].map(c=>cellVal(c.textContent))));rows.push([])});
+  const f=out.querySelector('p.fine');if(f)rows.push([f.textContent]);
+  const from=$('#pl-from').value.trim(),to=$('#pl-to').value.trim();
+  saveBook([['Profit and Loss',rows]],`Profit and Loss ${bsOk(from)?from:''}${bsOk(to)?' to '+to:''}`.trim()||'Profit and Loss',note);
+});
+
+/* remove data left by the retired audit workspace (engagements and imported trial balances) */
+try{localStorage.removeItem('pmn-audit');localStorage.removeItem('pmn-audit-cur');localStorage.removeItem('pmn-audrep');localStorage.removeItem('pmn-audrep-cur');localStorage.removeItem('pmn-demo-subs')}catch(e){}
+
+render();route();
+
+/* audit portal: organization details form removed (old data key: pmn-org-k7q2xd) */
+false&&(e=>{
+  e.preventDefault();const er=$('#og-err'),g=n=>orgF.elements[n].value.trim();
+  const bad=t=>{er.textContent=t;$('#og-msg').textContent=''};
+  if(!g('name'))return bad('Enter the legal name of the entity.');
+  if(!g('form'))return bad('Select the legal form.');
+  if(!/^\d{9}$/.test(g('pan')))return bad('PAN / VAT number must be 9 digits.');
+  if(!g('addr'))return bad('Enter the registered office address.');
+  if(!g('ops'))return bad('Describe the nature of operations and principal activities.');
+  if(!g('fw'))return bad('Select the financial reporting framework.');
+  if(g('fw')==='NFRS for SMEs'&&g('pa').startsWith('Yes'))return bad('Entities with public accountability must use full NFRS, not NFRS for SMEs.');
+  for(const [n,l] of [['regdt','Registration date'],['from','Period start'],['to','Period end'],['appdt','Date approved for issue']])if(g(n)&&!bsOk(g(n)))return bad(l+' must be a BS date as YYYY-MM-DD.');
+  if(!g('from')||!g('to'))return bad('Enter the period start and end dates.');
+  if(g('to')<=g('from'))return bad('Period end must be after period start.');
+  er.textContent='';const d={savedAt:Date.now()};orgF.querySelectorAll('[name]').forEach(el=>d[el.name]=el.value.trim());
+});
+
+/* ---------- founder photo: tap to pop out on touch screens ---------- */
+document.querySelectorAll('.pop').forEach(pop=>{pop.addEventListener('click',()=>pop.classList.toggle('on'));pop.addEventListener('blur',()=>pop.classList.remove('on'));pop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pop.classList.toggle('on')}})});
+
+/* ---------- contact ---------- */
+$('#contact-form').addEventListener('submit',e=>{
+  e.preventDefault();const n=$('#ct-name').value.trim(),em=$('#ct-email').value.trim();
+  $('#ct-note').classList.remove('show');
+  if(!n)return $('#ct-err').textContent='Please enter your name.';
+  if(!/^\S+@\S+\.\S+$/.test(em))return $('#ct-err').textContent='Please enter a valid email address.';
+  $('#ct-err').textContent='';
+  enqs.push({name:n,email:em,phone:$('#ct-phone').value.trim(),svc:$('#ct-svc').value,msg:$('#ct-msg').value.trim(),at:Date.now()});save('pmn-enq',enqs);
+  $('#ct-note').innerHTML=`Thank you, ${esc(n)}. Your enquiry about <b>${esc($('#ct-svc').value)}</b> is ready, but this preview site is not connected to an inbox yet, so please call or email us using the details on this page.`;
+  $('#ct-note').classList.add('show');
+});
+}
+
+/* audit portal: horizontal menu */
+document.getElementById('au-tabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(!b)return;const k=b.dataset.at;document.querySelectorAll('#au-tabs [data-at]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});document.querySelectorAll('[data-ap]').forEach(p=>p.hidden=p.dataset.ap!==k)});
+
+/* phones: jump to the opened staff pane */
+document.addEventListener('click',e=>{const b=e.target.closest('.side-l button');if(!b||!matchMedia('(max-width:860px)').matches)return;
+  setTimeout(()=>{const m=document.querySelector('.st-main');if(m){const y=m.getBoundingClientRect().top+scrollY-(document.querySelector('header')?.offsetHeight||0)-10;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}},60)});
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
