@@ -1261,7 +1261,7 @@ function login(f){
   location.hash==='#staff'?route():location.hash='staff';
 }
 function staffOut(msg){
-  const on=location.hash==='#staff';staff=null;SS.set(SK,null);render();
+  const on=location.hash==='#staff';staff=null;SS.set(SK,null);SS.set('pmn-office-key',null);try{okShow()}catch(e){}render();
   if(on){location.hash='home';if(msg)setTimeout(()=>openAuth('staff',msg),50)}
 }
 $('#nav-auth').addEventListener('click',()=>{
@@ -1402,7 +1402,36 @@ $('#side-out').addEventListener('click',()=>$('#nav-auth').click());
 
 
 /* ---------- capabilities ---------- */
-const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+/* SRV(): the page is served from a normal website (e.g. Vercel), not as a claude.ai artifact; data then goes through /api/pmn */
+const SRV=()=>!(window.claude&&window.claude.use)&&/^https?:$/.test(location.protocol);
+const dlShim={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}};
+const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(n==='downloads'&&SRV()?dlShim:null);
+const OK_KEY='pmn-office-key',offKey=()=>SS.get(OK_KEY);
+let noReader=false,srvPoll=null;
+async function api(action,data,auth){
+  const h={'content-type':'application/json'};
+  if(auth&&auth.key)h['x-office-key']=auth.key;if(auth&&auth.tok)h.authorization='Bearer '+auth.tok;
+  let r;try{r=await fetch('/api/pmn',{method:'POST',headers:h,body:JSON.stringify({...data,action})})}catch(e){throw Object.assign(new Error('Could not reach the server.'),{code:'offline'})}
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok)throw Object.assign(new Error(j&&j.error||'Server error '+r.status),{code:j&&j.code||'http_'+r.status,status:r.status});
+  return j;
+}
+const staffApi=(a,d)=>{const k=offKey();if(!k)return Promise.reject(Object.assign(new Error('Enter the office access code at the top of the staff page.'),{code:'no_key',status:401}));
+  return api(a,d,{key:k}).catch(e=>{if(e.status===401){SS.set(OK_KEY,null);okShow(e.message)}throw e})};
+const clientApi=(a,d)=>api(a,d,{tok:client&&client.tok}).catch(e=>{if(e.status===401&&e.code==='unauthorized')clientOut('Your session has ended. Please sign in again.');throw e});
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(blob)});
+async function shrinkTo(file,max,q){try{const bm=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bm.width,bm.height));const cv=document.createElement('canvas');cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',q));if(b)return b}catch(e){}return /^image\/(jpeg|png|webp)$/.test(file.type)?file:null}
+async function srvPhoto(file){let b=await shrinkTo(file,2000,.85);if(b&&b.size>3e6)b=await shrinkTo(file,1400,.8);if(!b)throw Object.assign(new Error('This photo could not be prepared.'),{code:'bad_photo'});return {type:b.type||'image/jpeg',data:await b64(b)}}
+const imgSrc=i=>i.url&&/^https:\/\//.test(i.url)?i.url:'/_blob/'+encodeURIComponent(i.id);
+function okShow(msg){const p=document.getElementById('ok-panel');if(!p)return;p.hidden=!!offKey();if(msg)$('#ok-err').textContent=msg}
+function srvRefresh(){vatUnsub=null;clStarted=false;if(staff){startVat();startClients()}}
+if(SRV()){
+  $('.st-main').insertAdjacentHTML('afterbegin',`<div class="panel" id="ok-panel"><h3>Connect to office data</h3><p class="fine" style="margin:0 0 12px">Enter the office access code to see VAT submissions and bill photos, and to manage client accounts on this website. The site owner sets this code in Vercel.</p><form id="ok-form" class="row3" novalidate><div class="field"><label for="ok-key">Office access code</label><input id="ok-key" type="password" autocomplete="off"></div><div class="field"><label>&nbsp;</label><button class="btn" type="submit" style="width:100%">Connect</button></div></form><div class="err" id="ok-err"></div></div>`);
+  okShow();
+  $('#ok-form').addEventListener('submit',async e=>{e.preventDefault();const k=$('#ok-key').value.trim(),er=$('#ok-err');if(!k)return er.textContent='Enter the office access code.';er.textContent='Checking…';
+    try{await api('staff.ping',{},{key:k});SS.set(OK_KEY,k);$('#ok-key').value='';er.textContent='';okShow();srvRefresh()}
+    catch(x){er.textContent=x.status===401?'That office access code is not correct.':x.code==='not_configured'?x.message+' See the README for the setup steps.':'Could not reach the server. Check your connection and try again.'}});
+}
 const num2=v=>{const n=parseFloat(String(v).replace(/[^\d.]/g,''));return isFinite(n)?n:0};
 const r2=n=>Math.round(n*100)/100;
 const fmt2=n=>'Rs '+r2(n).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2});
@@ -1511,6 +1540,13 @@ function phPlace(c){
 }
 async function phRead(c){
   const sm=await use('sample');
+  if(!sm&&SRV()){
+    if(noReader){c.status='manual';return}
+    let v;try{const p=await srvPhoto(c.file);v=(await api('bill.read',{...p,today:bsDate(Date.now(),'iso')},client&&client.tok?{tok:client.tok}:{key:offKey()})).bill}
+    catch(x){if(x.code==='not_configured'){noReader=true;c.status='manual';vfiles.forEach(o=>{if(o.status==='wait')o.status='manual'});return}throw x}
+    if(!vfiles.includes(c))return;
+    if(!v||typeof v!=='object'||v.is_bill===false){c.status='notbill';c.data=null;return}
+    c.data=phNorm(v);c.status='done';phSort(c);phCheck(c);phPlace(c);return}
   if(!sm){c.status='fail';c.err='bill reading works when this page is opened on claude.ai';return}
   try{const l=sm.limits&&await sm.limits();if(l&&l.images===false){c.status='fail';c.err='image reading is not available for your account';return}}catch(e){}
   const img=await phShrink(c.file);
@@ -1528,7 +1564,7 @@ async function phPump(){
 function vThumbs(){
   $('#v-thumbs').innerHTML=vfiles.map(c=>{
     const x=c.data,st=c.status||'idle';
-    const lab=st==='wait'?'Waiting to be read':st==='busy'?'Reading the bill…':st==='done'?`Added to ${c.type} bills`:st==='notbill'?'This does not look like a VAT bill':st==='fail'?'Could not read: '+c.err:'Not read yet (attached to your submission)';
+    const lab=st==='wait'?'Waiting to be read':st==='busy'?'Reading the bill…':st==='done'?`Added to ${c.type} bills`:st==='notbill'?'This does not look like a VAT bill':st==='fail'?'Could not read: '+c.err:st==='manual'?'Attached to your submission. Automatic reading is not set up on this website, so type this bill into the table below.':'Not read yet (attached to your submission)';
     const cls=st==='busy'?'busy':st==='done'?'ok':st==='fail'||st==='notbill'?'bad':'';
     const kv=x?`<div class="dkv">${[['Bill no.',x.no],['Date (BS)',x.date],['Seller',x.sn],['Seller PAN',x.sp],['Buyer',x.bn],['Buyer PAN',x.bp],['Taxable (Rs)',nf(x.amt)],[`VAT ${x.rate}% (Rs)`,nf(x.vat)],['Total (Rs)',nf(x.tot)]].map(([k,v])=>`<div><span>${k}</span>${esc(v||'—')}</div>`).join('')}</div>`:'';
     const items=x&&x.items.length?`<details><summary>Line items read from the bill (${x.items.length})</summary><div class="scroll"><table><thead><tr><th>Description</th><th style="text-align:right">Qty</th><th style="text-align:right">Rate</th><th style="text-align:right">Amount</th></tr></thead><tbody>${x.items.map(i=>`<tr><td>${esc(i.d)}</td><td class="num">${i.q?nf(i.q):''}</td><td class="num">${i.r?nf(i.r):''}</td><td class="num">${i.a?nf(i.a):''}</td></tr>`).join('')}</tbody></table></div></details>`:'';
@@ -1542,7 +1578,7 @@ function vThumbs(){
 }
 function addFiles(list){
   for(const file of list){if(!/^image\//.test(file.type))continue;if(file.size>32*1024*1024){vMsg(`${file.name} is larger than 32 MB.`,'bad');continue}
-    vfiles.push({id:'ph'+(++phSeq),n:phSeq,file,url:URL.createObjectURL(file),type:vUp(),status:$('#v-autoread').checked?'wait':'idle'})}
+    vfiles.push({id:'ph'+(++phSeq),n:phSeq,file,url:URL.createObjectURL(file),type:vUp(),status:noReader?'manual':$('#v-autoread').checked?'wait':'idle'})}
   vThumbs();phPump();
 }
 $('#v-files').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
@@ -1576,6 +1612,19 @@ $('#vat-form').addEventListener('submit',async e=>{
   if(badPan)return vMsg(`Party PAN on bill ${badPan.no} must be 9 digits.`,'bad');
   busy=true;$('#v-submit').disabled=true;vMsg('Submitting…');
   try{
+    if(SRV()){
+      if(!client.tok){clientOut('Please sign in again to submit your bills.');return}
+      const images=[];
+      for(let i=0;i<vfiles.length;i++){vMsg(`Uploading photo ${i+1} of ${vfiles.length}…`);const f=vfiles[i];let p;
+        try{p=await srvPhoto(f.file)}catch(x){vMsg(`Photo ${f.n} (${f.file.name}) could not be prepared. Remove it, or save it as a JPG and add it again.`,'bad');return}
+        const j=await clientApi('sub.photo',p);images.push({url:j.url,name:f.file.name.slice(0,120),type:f.type})}
+      const S=sumBills(sales),P=sumBills(purchase);
+      const body={firm,pan,mobile,fy:$('#v-fy').value,month:$('#v-month').value,sales,purchase,images,totals:{salesAmt:r2(S.amt),salesVat:r2(S.vat),purAmt:r2(P.amt),purVat:r2(P.vat)}};
+      const j=await clientApi('sub.add',{sub:body});
+      vfiles.forEach(f=>URL.revokeObjectURL(f.url));vfiles=[];vThumbs();
+      vd={sales:[blank()],purchase:[blank()]};saveDraft();vRows();
+      vMsg(`Thank you. Your ${body.month} ${body.fy} bills${images.length?` and ${images.length} bill photo${images.length>1?'s':''}`:''} were submitted (reference ${String(j.id).slice(-6).toUpperCase()}). Our team will enter them in the IRD system.`,'ok');
+      return}
     const [db,user]=await Promise.all([use('db'),use('user')]);
     const uid=user?await user.id():null;
     if(!db||!uid){vMsg('Submitting is not available here. Please open this page signed in to Claude with the link our office shared with you.','bad');return}
@@ -1596,7 +1645,7 @@ $('#vat-form').addEventListener('submit',async e=>{
     vd={sales:[blank()],purchase:[blank()]};saveDraft();vRows();
     vMsg(`Thank you. Your ${body.month} ${body.fy} bills were submitted (reference ${ref.id.slice(-6).toUpperCase()}). Our team will enter them in the IRD system.`,'ok');
   }catch(err){
-    vMsg(err&&err.code==='quota_exceeded'?'Our storage is full right now. Please contact our office.':err&&err.code==='invalid_argument'?'Your account cannot submit bills on this page. Please ask our office for access.':'Could not submit right now. Please try again in a moment.','bad');
+    vMsg(err&&err.code==='not_configured'?'The portal is not set up on this website yet. Please contact our office.':err&&err.code==='offline'?'Could not reach our server. Check your connection and try again.':err&&['too_large','no_account','bad_request','unauthorized'].includes(err.code)?err.message:err&&err.code==='quota_exceeded'?'Our storage is full right now. Please contact our office.':err&&err.code==='invalid_argument'?'Your account cannot submit bills on this page. Please ask our office for access.':'Could not submit right now. Please try again in a moment.','bad');
   }finally{busy=false;$('#v-submit').disabled=false}
 });
 (()=>{const b=toBS();if(!b)return;let m=b.m-1,y=b.y;if(m<1){m=12;y--}
@@ -1645,7 +1694,7 @@ function renderFirm(){
   $('#f-sum').innerHTML=`<div><span>${word} bills</span><b>${rows.length}</b></div><div><span>Taxable amount</span><b>${fmt2(T.amt)}</b></div><div><span>${firmType==='sales'?'Output':'Input'} VAT</span><b>${fmt2(T.vat)}</b></div><div class="net"><span>Total with VAT</span><b>${fmt2(T.amt+T.vat)}</b></div>`;
   $('#f-table').innerHTML=rows.length?`<table class="bills" style="min-width:760px"><thead><tr><th>Month</th><th>Bill no.</th><th>Date</th><th>${party}</th><th>${party} PAN</th><th style="text-align:right">Taxable</th><th style="text-align:right">VAT %</th><th style="text-align:right">VAT</th><th style="text-align:right">Total</th></tr></thead><tbody>${rows.map(b=>`<tr><td>${esc(b.per)}</td><td>${esc(b.no)}</td><td>${esc(b.date)}</td><td>${esc(b.party)}</td><td>${esc(b.ppan)}</td><td class="num">${nf(+b.amt||0)}</td><td class="num">${esc(b.rate)}</td><td class="num">${nf(+b.vat||0)}</td><td class="num">${nf((+b.amt||0)+(+b.vat||0))}</td></tr>`).join('')}</tbody></table>`:`<p class="empty">No ${word.toLowerCase()} bills for this ${per?'month':'firm'} yet.</p>`;
   const imgs=L.flatMap(x=>(x.images||[]).filter(i=>i.type===firmType));
-  $('#f-gal').innerHTML=imgs.length?`<div class="gal">${imgs.map(i=>`<a href="/_blob/${encodeURIComponent(i.id)}" target="_blank" rel="noopener" title="${esc(i.name)}"><img src="/_blob/${encodeURIComponent(i.id)}" alt="${esc(i.name)}" loading="lazy"></a>`).join('')}</div>`:`<p class="empty">No ${word.toLowerCase()} bill photos.</p>`;
+  $('#f-gal').innerHTML=imgs.length?`<div class="gal">${imgs.map(i=>`<a href="${esc(imgSrc(i))}" target="_blank" rel="noopener" title="${esc(i.name)}"><img src="${esc(imgSrc(i))}" alt="${esc(i.name)}" loading="lazy"></a>`).join('')}</div>`:`<p class="empty">No ${word.toLowerCase()} bill photos.</p>`;
   $('#f-subs').innerHTML=L.map(x=>`<div><span><b>${esc(x.month)} ${esc(x.fy)}</b> · ${(x.sales||[]).length} sales, ${(x.purchase||[]).length} purchase · sent ${esc(bsDate(x.at,'time'))}</span><select data-sub="${esc(x.uid)}|${esc(x.id)}" aria-label="Status"><option${x.status!=='Entered in IRD'?' selected':''}>Received</option><option${x.status==='Entered in IRD'?' selected':''}>Entered in IRD</option></select></div>`).join('');
   $('#f-copied').textContent='';
 }
@@ -1660,6 +1709,14 @@ async function loadSubs(uid){
 }
 async function startVat(){
   if(vatUnsub)return;
+  if(SRV()){
+    if(!offKey())return renderFirms('Enter the office access code at the top of this page to see submitted bills.');
+    vatUnsub=true;staffDb={srv:true};renderFirms('Loading submissions…');
+    const load1=async()=>{try{const j=await staffApi('sub.list',{});subs={};(j.subs||[]).forEach(x=>{(subs[x.uid]=subs[x.uid]||[]).push(x)});renderFirms()}
+      catch(e){if(e.status===401)vatUnsub=null;renderFirms(e.status===401?'Enter the office access code at the top of this page to see submitted bills.':'Submissions could not be loaded. '+(e.code==='not_configured'?e.message:'Check your connection.'))}};
+    await load1();
+    if(!srvPoll)srvPoll=setInterval(()=>{if(vatUnsub&&staff&&document.body.classList.contains('staff-on')&&offKey()&&!document.hidden)load1()},60000);
+    return}
   const [db,user]=await Promise.all([use('db'),use('user')]);
   if(!db){renderFirms('Submissions appear here when this page is opened on claude.ai.');return}
   const editor=user?await user.canEdit():null;
@@ -1683,7 +1740,7 @@ $('#ov-vat').addEventListener('click',ovOpen);$('#ov-vat').addEventListener('key
 $('#f-subs').addEventListener('change',async e=>{
   const v=e.target.dataset.sub;if(!v||!staffDb)return;const [uid,id]=v.split('|');
   const x=(subs[uid]||[]).find(s=>s.id===id),prev=x?x.status:'Received';if(x)x.status=e.target.value;renderVatDash();
-  try{await staffDb.doc(`vat/${uid}/subs/${id}`).update({status:e.target.value})}catch(err){if(x)x.status=prev;e.target.value=prev==='Entered in IRD'?'Entered in IRD':'Received';renderVatDash()}
+  try{SRV()?await staffApi('sub.status',{uid,id,status:e.target.value}):await staffDb.doc(`vat/${uid}/subs/${id}`).update({status:e.target.value})}catch(err){if(x)x.status=prev;e.target.value=prev==='Entered in IRD'?'Entered in IRD':'Received';renderVatDash()}
 });
 $('#f-copy').addEventListener('click',async()=>{
   const t=$('#f-table table');if(!t)return;
@@ -1731,12 +1788,17 @@ $('#f-xl-all').addEventListener('click',()=>exportXL(true));
 /* ---------- VAT clients: accounts made by staff ---------- */
 const cid=s=>String(s).trim().toLowerCase().replace(/[^a-z0-9._-]/g,'');
 let localCl=load('pmn-clients',{}),clients=[],clLive=false,clStarted=false,client=sessGet(CK,IDLE_C);save('pmn-client',null);
-async function getClient(id){const db=await use('db');if(db){try{const s=await db.doc(`clients/${id}`).get();const d=s&&s.data?s.data():null;if(d)return d}catch(e){}}return localCl[id]||null}
-async function putClient(c){const db=await use('db');if(db)await db.doc(`clients/${c.id}`).set(c);localCl[c.id]=c;save('pmn-clients',localCl)}
-async function dropClient(id){const db=await use('db');if(db)await db.doc(`clients/${id}`).delete();delete localCl[id];save('pmn-clients',localCl)}
+async function getClient(id){if(SRV())return (await staffApi('client.get',{id})).client;const db=await use('db');if(db){try{const s=await db.doc(`clients/${id}`).get();const d=s&&s.data?s.data():null;if(d)return d}catch(e){}}return localCl[id]||null}
+async function putClient(c){if(SRV()){const j=await staffApi('client.put',{client:c,create:!clients.some(x=>x.id===c.id)});const i=clients.findIndex(x=>x.id===c.id);i<0?clients.push(j.client):clients[i]=j.client;clLive=true;renderClients();return}const db=await use('db');if(db)await db.doc(`clients/${c.id}`).set(c);localCl[c.id]=c;save('pmn-clients',localCl)}
+async function dropClient(id){if(SRV()){await staffApi('client.del',{id});clients=clients.filter(x=>x.id!==id);clLive=true;renderClients();return}const db=await use('db');if(db)await db.doc(`clients/${id}`).delete();delete localCl[id];save('pmn-clients',localCl)}
 const clRefresh=()=>{if(!clLive){clients=Object.values(localCl);renderClients()}};
 async function startClients(){
-  if(clStarted)return;clStarted=true;const db=await use('db');
+  if(clStarted)return;clStarted=true;
+  if(SRV()){if(!offKey()){clStarted=false;clients=[];clLive=true;return renderClients()}
+    try{clients=(await staffApi('client.list',{})).clients||[];clLive=true;renderClients();$('#cl-err').textContent=''}
+    catch(e){clStarted=false;$('#cl-err').textContent='Client accounts could not be loaded. '+(e.code==='not_configured'?e.message:e.status===401?'Enter the office access code at the top of this page.':'Check your connection.')}
+    return}
+  const db=await use('db');
   if(!db)return clRefresh();
   try{db.collection('clients').onSnapshot(s=>{clLive=true;clients=s.docs.map(d=>d.data());renderClients()},()=>{clLive=false;clRefresh()})}catch(e){clRefresh()}
 }
@@ -1804,6 +1866,8 @@ $('#vl-form').addEventListener('submit',async e=>{
   if(!id||!pw)return er.textContent='Enter your user ID and password.';
   er.textContent='';vlBusy=true;go.disabled=true;go.textContent='Checking…';
   try{
+    if(SRV()){let j;try{j=await api('client.login',{id,pw})}catch(x){$('#vl-pass').value='';return er.textContent=x.code==='wrong_password'?'User ID or password is not correct. Contact our office if you need help.':x.code==='locked'?x.message:x.code==='not_configured'?'The portal is not set up on this website yet. Please contact our office.':'Could not reach our server. Check your connection and try again.'}
+      lockOk('client');client=newSess({...j.client,tok:j.token});SS.set(CK,client);$('#vl-pass').value='';vGate();return}
     const c=await getClient(id);
     if(!c||!await ckPw(await pwRecFor(c),pw)){$('#vl-pass').value='';return er.textContent=lockFail('client','User ID or password is not correct. Contact our office if you need help.')}
     lockOk('client');client=newSess({id:c.id,firm:c.firm,pan:c.pan,mobile:c.mobile||''});SS.set(CK,client);$('#vl-pass').value='';vGate();
@@ -1830,6 +1894,8 @@ $('#v-pwf').addEventListener('submit',async e=>{
   if(n1===cur)return er.textContent='The new password must be different from the current one.';
   vpBusy=true;go.disabled=true;go.textContent='Saving…';er.textContent='';
   try{
+    if(SRV()){try{await clientApi('client.setpw',{cur,next:await mkPw(n1)})}catch(x){if(x.code==='wrong_password'){$('#vp-cur').value='';return er.textContent=lockFail('client-chg','Your current password is not correct.')}return er.textContent=x.status===401?'Your session has ended. Please sign in again.':'Your password could not be changed. Check your connection and try again.'}
+      lockOk('client-chg');['#vp-cur','#vp-new','#vp-new2'].forEach(i=>$(i).value='');$('#v-pwf').hidden=true;$('#v-chpw').setAttribute('aria-expanded','false');$('#v-pw-note').textContent='Your password has been changed. Use the new password the next time you sign in.';$('#v-pw-note').classList.add('show');return}
     const m=await myPwRef();if(!m)return er.textContent='Changing your password works when this page is opened on claude.ai, signed in with the link our office shared with you.';
     const c=await getClient(client.id);if(!c)return er.textContent='Your account could not be found. Contact our office.';
     if(!await ckPw(await pwRecFor(c),cur)){$('#vp-cur').value='';return er.textContent=lockFail('client-chg','Your current password is not correct.')}
